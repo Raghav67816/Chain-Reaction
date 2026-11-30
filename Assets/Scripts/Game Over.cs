@@ -7,6 +7,7 @@ public class GameOver : MonoBehaviour
 
     [Header("Game Over Canvas")]
     public GameObject gameOverCanvas;
+    public GameObject playerStatsPanel;
 
     [Header("Cursor")]
     public Texture2D styledCursor;
@@ -28,6 +29,26 @@ public class GameOver : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.SetCursor(styledCursor, transform.position, CursorMode.Auto);
             Cursor.visible = true;
+
+            playerStatsPanel.SetActive(false);
         }
+    }
+
+    void OnRestartPressed(int dummy)
+    {
+        gameOverCanvas.SetActive(false);
+        playerStatsPanel.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    void OnEnable()
+    {
+        GameOverFunctions.OnRestartPressed += OnRestartPressed;
+    }
+
+    void OnDisable()
+    {
+        GameOverFunctions.OnRestartPressed -= OnRestartPressed;
     }
 }

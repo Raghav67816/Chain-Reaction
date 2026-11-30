@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     private AudioSource playerAudio;
     private PlayerControls playerControls;
     private CinemachineImpulseSource impulseSource;
+    private Vector2 startPosition;
 
     // Events
     public static event Action<Sprite> OnItemUsed;
@@ -75,6 +76,8 @@ public class Player : MonoBehaviour
         InventoryManager.OnItemExhausted += OnItemExhausted;
 
         Bomb.OnBombDropped += OnBombDropped;
+
+        GameOverFunctions.OnRestartPressed += OnReplay;
     }
 
     void Start()
@@ -82,6 +85,7 @@ public class Player : MonoBehaviour
         playerBody = GetComponent<Rigidbody2D>();
         impulseSource = GetComponent<CinemachineImpulseSource>();
         playerBody.mass = 80f;
+        startPosition = transform.position;
 
         animator = GetComponent<Animator>();
         animator.SetBool("isRunning", false);
@@ -357,6 +361,13 @@ public class Player : MonoBehaviour
         }
     }
 
+    void OnReplay(int dummyData)
+    {
+        Time.timeScale = 1f;
+        transform.position = startPosition;
+        Debug.LogError("Restart was pressed");
+    }
+
 
     void OnDisable()
     {
@@ -371,6 +382,7 @@ public class Player : MonoBehaviour
 
         InventoryManager.OnItemEquipped -= OnItemEquipped;
         InventoryManager.OnItemExhausted -= OnItemExhausted;
+        GameOverFunctions.OnRestartPressed -= OnReplay;
 
         playerControls.Disable();
     }
@@ -385,6 +397,8 @@ public class Player : MonoBehaviour
         playerControls.Keyboard.Release.performed += ReleaseGas;
 
         playerControls.Keyboard.Shoot.performed += OnShoot;
+
+        GameOverFunctions.OnRestartPressed += OnReplay;
 
         playerControls.Enable();
     }
