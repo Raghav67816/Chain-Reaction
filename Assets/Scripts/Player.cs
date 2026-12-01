@@ -75,8 +75,6 @@ public class Player : MonoBehaviour
         InventoryManager.OnItemEquipped += OnItemEquipped;
         InventoryManager.OnItemExhausted += OnItemExhausted;
 
-        Bomb.OnBombDropped += OnBombDropped;
-
         GameOverFunctions.OnRestartPressed += OnReplay;
     }
 
@@ -384,6 +382,8 @@ public class Player : MonoBehaviour
         InventoryManager.OnItemExhausted -= OnItemExhausted;
         GameOverFunctions.OnRestartPressed -= OnReplay;
 
+        Bomb.OnBombDropped -= OnBombDropped;
+
         playerControls.Disable();
     }
 
@@ -399,6 +399,8 @@ public class Player : MonoBehaviour
         playerControls.Keyboard.Shoot.performed += OnShoot;
 
         GameOverFunctions.OnRestartPressed += OnReplay;
+
+        Bomb.OnBombDropped += OnBombDropped;
 
         playerControls.Enable();
     }

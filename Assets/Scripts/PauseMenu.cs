@@ -8,6 +8,7 @@ public class PauseMenu : MonoBehaviour
 {
     [Header("Canvas")]
     public GameObject pauseCanvas;
+    public GameObject playerStats;
 
     [Header("Buttons")]
     public Button resumeBtn;
@@ -59,6 +60,7 @@ public class PauseMenu : MonoBehaviour
             if (isPauseMenuOpen)
             {
                 mainSource.Stop();
+                playerStats.SetActive(false);
                 Time.timeScale = 0f;
             }
 
@@ -67,6 +69,7 @@ public class PauseMenu : MonoBehaviour
                 mainSource.Play();
 
                 Cursor.lockState = CursorLockMode.Locked;
+                playerStats.SetActive(true);
                 Time.timeScale = 1f;
             }
         }
