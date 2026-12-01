@@ -911,6 +911,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
+--- !u!1 &194803910 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 222543876441341651, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
+  m_PrefabInstance: {fileID: 194803909}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &195896730
 GameObject:
   m_ObjectHideFlags: 0
@@ -20991,6 +20996,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2087104538}
   - component: {fileID: 2087104537}
+  - component: {fileID: 2087104539}
   m_Layer: 0
   m_Name: Bomber Trigger
   m_TagString: Untagged
@@ -21059,6 +21065,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2087104539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2087104536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69192a5241cf31c4eab905faf17527d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerBomber
+  targetObject: {fileID: 194803910}
 --- !u!1 &2124498362
 GameObject:
   m_ObjectHideFlags: 0
