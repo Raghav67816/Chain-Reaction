@@ -278,15 +278,17 @@ public class Player : MonoBehaviour
 
         if (foodItem != null)
         {
-            playerBody.mass += foodItem.foodData.massValue;
+            playerBody.mass += foodItem.foodData.massValue / 1000;
             float retardValue = Mathf.Abs(foodItem.foodData.massValue / 1000);
+
+            Debug.Log($"Ate {foodItem.foodData.name}, got {foodItem.foodData.massValue} g, mass is now {playerBody.mass}");
 
             if (moveSpeed - retardValue >= 0f)
             {
                 moveSpeed -= retardValue;
             }
 
-            massValue.text = $"{Mathf.Round(playerBody.mass / 1000)} KG";
+            massValue.text = $"{Mathf.Round(playerBody.mass)} KG";
 
             Instantiate(eatBurst, collision.transform.position, Quaternion.identity);
             Destroy(collision.gameObject);

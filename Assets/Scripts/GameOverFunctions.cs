@@ -13,6 +13,6 @@ public class GameOverFunctions : MonoBehaviour
 
     public void OnReplayClicked()
     {
-        OnRestartPressed?.Invoke(0);
+        OnRestartPressed.Invoke(0);
     }
 }
