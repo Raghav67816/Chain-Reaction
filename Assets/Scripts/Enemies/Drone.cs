@@ -73,12 +73,24 @@ public class Drone : MonoBehaviour
 
     void Update()
     {
-        currentAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, 10f * 50f * Time.deltaTime);
-        scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
+        if (!isPlayerFound)
+        {
+            currentAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, 10f * 50f * Time.deltaTime);
+            scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
 
-        angle = currentAngle;
+            angle = currentAngle;
 
-        scanArea.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
+            scanArea.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
+        }
+
+        else
+        {
+            Vector2 dir = (Vector2)droneBody.transform.position - (Vector2)player.transform.position;
+            float newAngle = Mathf.Atan2(dir.y, dir.x);
+
+            currentAngle = Mathf.MoveTowardsAngle(currentAngle, newAngle, 10f * 50f * Time.deltaTime);
+            scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
+        }
     }
 
     void FixedUpdate()
@@ -98,14 +110,23 @@ public class Drone : MonoBehaviour
         if (isPlayerFound && player != null)
         {
             canMove = false;
-            
+
             Vector2 targetPos = new Vector2(
                 player.transform.position.x,
                 Mathf.Clamp(droneBody.transform.position.y, -0.5f, 3f)
             );
 
             Vector2 direction = (targetPos - droneBody.position).normalized;
-            droneBody.linearVelocity = direction * 8f;
+            droneBody.linearVelocity = Vector2.MoveTowards(
+                droneBody.linearVelocity,
+                direction * 8f,
+                12f * Time.fixedDeltaTime
+            );
+        }
+
+        else
+        {
+            droneBody.linearVelocity = Vector2.zero;
         }
     }
 
@@ -129,7 +150,7 @@ public class Drone : MonoBehaviour
     {
         health -= damage;
 
-        if(health <= 0f)
+        if (health <= 0f)
         {
             StartCoroutine(DrainScanLight());
             droneAnimator.SetBool("isDead", true);
@@ -139,7 +160,7 @@ public class Drone : MonoBehaviour
             dropBag.DropItem(gameObject);
         }
 
-        if(obj.layer == LayerMask.NameToLayer("Balloon"))
+        if (obj.layer == LayerMask.NameToLayer("Balloon"))
         {
             int r = Random.Range(0, waterSplashSounds.Length);
             AudioSource.PlayClipAtPoint(waterSplashSounds[r], Camera.main.transform.position);
@@ -163,9 +184,10 @@ public class Drone : MonoBehaviour
                 isAudioPlaying = true;
             }
 
-            yield return new WaitForSeconds(randomSub/100f);
+            yield return new WaitForSeconds(randomSub / 100f);
 
-            if(scanLight.intensity <= 0f){
+            if (scanLight.intensity <= 0f)
+            {
                 scanLight.intensity = 0;
             }
         }
@@ -175,7 +197,7 @@ public class Drone : MonoBehaviour
     {
         effect = Instantiate(blastEffect, transform.position, Quaternion.identity);
         SpriteRenderer blastRenderer = blastEffect.GetComponent<SpriteRenderer>();
-        if(blastRenderer != null)
+        if (blastRenderer != null)
         {
             blastRenderer.sortingOrder = 1;
         }
