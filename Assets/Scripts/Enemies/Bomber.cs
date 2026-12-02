@@ -36,7 +36,7 @@ public class Bomber : MonoBehaviour
         bomberAnimator.enabled = false;
         bombScript = bomb.AddComponent<Bomb>();
 
-        bombScript.InitBomb(4f, 8f, groundLayer, hitEffect, blastSoundEffect);
+        bombScript.InitBomb(4f, 8f, hitEffect, blastSoundEffect);
     }
 
     void Update()

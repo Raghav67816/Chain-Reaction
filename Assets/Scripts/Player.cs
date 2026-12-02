@@ -36,6 +36,7 @@ public class Player : MonoBehaviour
 
     [Header("Body")]
     public float playerHealth = 100f;
+    public float playerMass = 80f;
     public Transform foot;
     public Transform back;
     public Transform holdPoint;
@@ -82,7 +83,7 @@ public class Player : MonoBehaviour
     {
         playerBody = GetComponent<Rigidbody2D>();
         impulseSource = GetComponent<CinemachineImpulseSource>();
-        playerBody.mass = 80f;
+        playerBody.mass = playerMass;
         startPosition = transform.position;
 
         animator = GetComponent<Animator>();
@@ -232,6 +233,9 @@ public class Player : MonoBehaviour
                 ForceMode2D.Impulse
             );
 
+            playerBody.mass = playerMass;
+            massValue.text = $"{playerMass} KG";
+
             int r = UnityEngine.Random.Range(0, heliSounds.Count);
             playerAudio.PlayOneShot(heliSounds[r]);
 
@@ -361,11 +365,20 @@ public class Player : MonoBehaviour
         }
     }
 
+    void OnPlayerHitByBomb(GameObject targetObj, float baseDamage)
+    {
+        float damage = Mathf.Abs(targetObj.transform.position.magnitude - gameObject.transform.position.magnitude);
+        float clamped = Mathf.Clamp(damage, 5f, 20f);
+        Debug.LogError($"player was hit by bomb: {clamped} and {playerHealth - clamped}");
+
+        playerHealth -= clamped + baseDamage;
+        DecreaseSlider(healthSlider, playerHealth);
+    }
+
     void OnReplay(int dummyData)
     {
         Time.timeScale = 1f;
         transform.position = startPosition;
-        Debug.LogError("Restart was pressed");
     }
 
 
@@ -383,6 +396,7 @@ public class Player : MonoBehaviour
         InventoryManager.OnItemEquipped -= OnItemEquipped;
         InventoryManager.OnItemExhausted -= OnItemExhausted;
         GameOverFunctions.OnRestartPressed -= OnReplay;
+        Bomb.OnPlayerWithinRadius -= OnPlayerHitByBomb;
 
         Bomb.OnBombDropped -= OnBombDropped;
 
@@ -403,6 +417,7 @@ public class Player : MonoBehaviour
         GameOverFunctions.OnRestartPressed += OnReplay;
 
         Bomb.OnBombDropped += OnBombDropped;
+        Bomb.OnPlayerWithinRadius += OnPlayerHitByBomb;
 
         playerControls.Enable();
     }

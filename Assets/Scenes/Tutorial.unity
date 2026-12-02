@@ -298,7 +298,7 @@ MeshRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -9
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &26659880
@@ -906,16 +906,39 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2840415305671563050, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7274617942263922171, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
+      propertyPath: impulseSource
+      value: 
+      objectReference: {fileID: 1591087742}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 222543876441341651, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 194803916}
   m_SourcePrefab: {fileID: 100100000, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
 --- !u!1 &194803910 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 222543876441341651, guid: 40ae19158e5adfe4f9ddb7382a9b64c8, type: 3}
   m_PrefabInstance: {fileID: 194803909}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &194803916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194803910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e509593e13951bb499b62cce3451ca5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BomberExit
 --- !u!1 &195896730
 GameObject:
   m_ObjectHideFlags: 0
@@ -2178,7 +2201,7 @@ MeshRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -9
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &527876551
@@ -3555,7 +3578,7 @@ Transform:
   m_GameObject: {fileID: 853433975}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.5540915, y: 0.51686996, z: -10}
+  m_LocalPosition: {x: -6.5540724, y: 0.50979, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4024,7 +4047,7 @@ MeshRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -9
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!224 &905272559
@@ -12767,7 +12790,7 @@ MeshRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -9
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1302321846
@@ -15053,6 +15076,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e2f5bb6a6f6171347a3ab4c90531f0f7, type: 3}
   - {fileID: 8300000, guid: 9568ef13b8233514aa5d5d16610356e1, type: 3}
   playerHealth: 100
+  playerMass: 80
   foot: {fileID: 224681683}
   back: {fileID: 1914037322}
   holdPoint: {fileID: 865787884}

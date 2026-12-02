@@ -7,48 +7,55 @@ public class Bomb : MonoBehaviour
 
     private float damageR;
     private float baseD;
-    private LayerMask? layer;
+    private LayerMask playerLayer;
+    private LayerMask groundLayer;
 
     private GameObject hitEffect;
     private AudioClip hitSound;
     private CinemachineImpulseSource impulseSource;
 
     public static event Action<Vector2> OnBombDropped;
+    public static event Action<GameObject, float> OnPlayerWithinRadius;
 
     void Start()
     {
         impulseSource = gameObject.GetComponent<CinemachineImpulseSource>();
+
+        playerLayer = LayerMask.NameToLayer("Player");
+        groundLayer = LayerMask.NameToLayer("Ground");
     }
 
     public void InitBomb(
         float damageRadius,
         float baseDamage,
-        LayerMask targetLayer,
         GameObject effect,
         AudioClip soundEffect
         )
     {
         damageR = damageRadius;
         baseD = baseDamage;
-        layer = targetLayer;
         hitEffect = effect;
         hitSound = soundEffect;
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (layer != null)
+        if (collision.gameObject.layer == groundLayer || collision.gameObject.layer == playerLayer)
         {
-            if (((1 << collision.gameObject.layer) & layer) != 0)
-            {
-                GameObject hit = Instantiate(hitEffect, transform.position, Quaternion.identity);
+            GameObject hit = Instantiate(hitEffect, transform.position, Quaternion.identity);
 
-                AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
-                impulseSource.GenerateImpulseWithForce(4f);
-                OnBombDropped?.Invoke(gameObject.transform.position);
-                Destroy(transform.gameObject);
-                Destroy(hit, .5f);
+            AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
+            impulseSource.GenerateImpulseWithForce(4f);
+            OnBombDropped?.Invoke(gameObject.transform.position);
+
+            if(Physics2D.OverlapCircle(transform.position, damageR, playerLayer))
+            {
+                Debug.LogError($"Bomb hit the player: {transform.position}");
+                OnPlayerWithinRadius?.Invoke(gameObject, baseD);
             }
+
+            Destroy(transform.gameObject);
+            Destroy(hit, .5f);
         }
     }
 }
