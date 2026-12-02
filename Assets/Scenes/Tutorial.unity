@@ -3500,6 +3500,70 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_BlendStyleIndex
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShadowIntensity
+      value: 0.683
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_FalloffIntensity
+      value: 0.825
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_LightVolumeEnabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_LightVolumeIntensity
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShadowVolumeIntensity
+      value: 0.067
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShapeLightFalloffSize
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_LocalBounds.m_Center.x
+      value: -0.070849985
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_LocalBounds.m_Center.y
+      value: -0.6799
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_LocalBounds.m_Extent.x
+      value: 1.05985
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_LocalBounds.m_Extent.y
+      value: 1.0699999
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShapePath.Array.data[0].x
+      value: -0.63312364
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShapePath.Array.data[0].y
+      value: -1.2489557
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShapePath.Array.data[1].x
+      value: 0.48881572
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShapePath.Array.data[1].y
+      value: -1.235942
+      objectReference: {fileID: 0}
+    - target: {fileID: 4116374747147768094, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: m_ShadowVolumeIntensityEnabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4242368795242814144, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: m_Name
       value: Drone

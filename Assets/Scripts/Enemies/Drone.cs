@@ -19,6 +19,8 @@ public class Drone : MonoBehaviour
     public Rigidbody2D droneBody;
     public PartsDrop dropBag;
     public CircleCollider2D collider;
+    public PolygonCollider2D scanArea;
+    public LayerMask groundLayer;
 
     [Header("Lighting")]
     public Light2D scanLight;
@@ -44,6 +46,7 @@ public class Drone : MonoBehaviour
     public AudioClip droneSpark;
     public AudioClip[] waterSplashSounds;
 
+
     // angles
     private float currentAngle;
     private float targetAngle;
@@ -51,11 +54,13 @@ public class Drone : MonoBehaviour
 
     // state
     private bool canMove = false;
+    private bool isPlayerFound = false;
+
+    // internal references
+    private GameObject player;
 
     void Start()
     {
-        Projectile.OnProjectileHit += TakeDamage;
-
         currentAngle = scanLight.transform.eulerAngles.z;
         targetAngle = currentAngle;
 
@@ -72,6 +77,8 @@ public class Drone : MonoBehaviour
         scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
 
         angle = currentAngle;
+
+        scanArea.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
     }
 
     void FixedUpdate()
@@ -88,9 +95,17 @@ public class Drone : MonoBehaviour
             2f * Time.deltaTime
         );
 
-        if (canMove)
+        if (isPlayerFound && player != null)
         {
-            droneBody.linearVelocity = new Vector2(8f, droneBody.linearVelocity.y);
+            canMove = false;
+            
+            Vector2 targetPos = new Vector2(
+                player.transform.position.x,
+                Mathf.Clamp(droneBody.transform.position.y, -0.5f, 3f)
+            );
+
+            Vector2 direction = (targetPos - droneBody.position).normalized;
+            droneBody.linearVelocity = direction * 8f;
         }
     }
 
@@ -166,6 +181,12 @@ public class Drone : MonoBehaviour
         }
     }
 
+    void OnPlayerInScanArea(GameObject playerObj, bool isPlayerInScanArea)
+    {
+        player = playerObj;
+        isPlayerFound = isPlayerInScanArea;
+    }
+
     void DestroyBlastEffect()
     {
         Destroy(effect);
@@ -182,8 +203,15 @@ public class Drone : MonoBehaviour
         canMove = false;
     }
 
-    void OnDestroy()
+    void OnEnable()
     {
+        DroneScanArea.OnPlayerInScanArea += OnPlayerInScanArea;
+        Projectile.OnProjectileHit += TakeDamage;
+    }
+
+    void OnDisable()
+    {
+        DroneScanArea.OnPlayerInScanArea -= OnPlayerInScanArea;
         Projectile.OnProjectileHit -= TakeDamage;
     }
 }
