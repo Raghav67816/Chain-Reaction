@@ -80,7 +80,6 @@ public class Drone : MonoBehaviour
         if(Physics2D.OverlapCircle(transform.position, scanRadius, playerLayer))
         {
             droneCanvas.SetActive(true);
-            Debug.Log("player is within the range");
         }
 
         else

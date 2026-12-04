@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.InputSystem;
 using System;
+using System.Collections;
 
 public class ItemEntry
 {
@@ -25,6 +26,8 @@ public class InventoryManager : MonoBehaviour
 
     [Header("UI References")]
     public Image[] itemImages;
+    public GameObject nameHolder;
+    public TextMeshProUGUI itemNameUi;
     public TextMeshProUGUI[] itemCountTexts;
 
     [Header("Input")]
@@ -51,12 +54,31 @@ public class InventoryManager : MonoBehaviour
         Player.OnItemUsed += OnItemUsed;
     }
 
+    void Start()
+    {
+        nameHolder.SetActive(false);
+    }
+
     void OnPlayerInteraction(InventoryItem item, GameObject obj)
     {
         if (AddItem(item, obj.tag))
         {
             obj.SetActive(false);
         }
+    }
+
+    void ShowItemName(string name)
+    {
+        nameHolder.SetActive(true);
+        itemNameUi.text = name.ToUpper();
+
+        StartCoroutine(HideItemName());
+    }
+
+    IEnumerator HideItemName()
+    {
+        yield return new WaitForSeconds(2f);
+        nameHolder.SetActive(false);
     }
 
     bool AddItem(InventoryItem item, string tag)
@@ -136,6 +158,7 @@ public class InventoryManager : MonoBehaviour
                 activeItem = nextIndex;
                 OnItemEquipped?.Invoke(slots[activeItem].sprite, slots[activeItem].category);
                 SetItemActive();
+                ShowItemName(slots[activeItem].name);
                 return;
             }
         }
