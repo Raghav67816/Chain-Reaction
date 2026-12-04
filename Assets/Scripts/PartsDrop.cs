@@ -29,10 +29,13 @@ public class PartsDrop : MonoBehaviour
         InventoryItemMono itemMono = item.AddComponent<InventoryItemMono>();
         InventoryItem inventoryItem = ScriptableObject.CreateInstance<InventoryItem>();
 
-        itemMono.item = inventoryItem;
-
+        inventoryItem.name = powerItems[random].name;
         inventoryItem.itemName = powerItems[random].itemName;
         inventoryItem.category = "";
         inventoryItem.sprite = powerItems[random].itemSprite;
+
+        itemMono.item = inventoryItem;
+
+        Debug.Log($"{inventoryItem.itemName} was picked (power item)");
     }
 }

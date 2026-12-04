@@ -69,6 +69,7 @@ public class InventoryManager : MonoBehaviour
 
     void ShowItemName(string name)
     {
+        Debug.Log($"Switched To {name}");
         nameHolder.SetActive(true);
         itemNameUi.text = name.ToUpper();
 

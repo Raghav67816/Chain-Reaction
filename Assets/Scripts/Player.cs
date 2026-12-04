@@ -277,7 +277,7 @@ public class Player : MonoBehaviour
 
         if (item != null)
         {
-            OnItemInteraction?.Invoke(item?.item, item?.gameObject);
+            OnItemInteraction.Invoke(item.item, item.gameObject);
         }
 
         if (foodItem != null)
