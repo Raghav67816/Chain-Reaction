@@ -3,14 +3,6 @@ using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.Rendering.Universal;
 
-public enum DroneState
-{
-    IDLE,
-    WALK,
-    WALK_SCAN,
-    DEAD
-}
-
 public class Drone : MonoBehaviour
 {
     [Header("General References")]
@@ -21,6 +13,12 @@ public class Drone : MonoBehaviour
     public CircleCollider2D collider;
     public PolygonCollider2D scanArea;
     public LayerMask groundLayer;
+
+    [Header("Attack")]
+    public GameObject shootPoint;
+    public GameObject bulletPrefab;
+    public LayerMask playerLayer;
+    [Range(0f, 5f)] public float attackInterval = .5f;
 
     [Header("Lighting")]
     public Light2D scanLight;
@@ -46,6 +44,9 @@ public class Drone : MonoBehaviour
     public AudioClip droneSpark;
     public AudioClip[] waterSplashSounds;
 
+    [Header("UI")]
+    public GameObject droneCanvas;
+
 
     // angles
     private float currentAngle;
@@ -69,10 +70,25 @@ public class Drone : MonoBehaviour
         intensity = scanLight.intensity;
 
         dropBag = FindObjectsByType<PartsDrop>()[0];
+
+        // playerLayer = LayerMask.NameToLayer("Player");
     }
 
     void Update()
     {
+
+        if(Physics2D.OverlapCircle(transform.position, scanRadius, playerLayer))
+        {
+            droneCanvas.SetActive(true);
+            Debug.Log("player is within the range");
+        }
+
+        else
+        {
+            droneCanvas.SetActive(false);
+        }
+
+
         if (!isPlayerFound)
         {
             currentAngle = Mathf.MoveTowardsAngle(currentAngle, targetAngle, 10f * 50f * Time.deltaTime);

@@ -260,6 +260,7 @@ Transform:
   - {fileID: 3284375369638465360}
   - {fileID: 5234712072263128540}
   - {fileID: 4396723847324734164}
+  - {fileID: 4048772405599224149}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7560044766019099439
@@ -364,7 +365,13 @@ MonoBehaviour:
   scanArea: {fileID: 5760566240369331754}
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
+  shootPoint: {fileID: 9085847439936640015}
+  bulletPrefab: {fileID: 594329660349594521, guid: 0714fb51eba87e54d9734a96272112ef, type: 3}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  attackInterval: 0.5
   scanLight: {fileID: 4116374747147768094}
   angle: 0
   normalSpeed: 5
@@ -378,6 +385,7 @@ MonoBehaviour:
   droneShoot: {fileID: 8300000, guid: f5cfdcb8930f8e347b8dbf40abe148e5, type: 3}
   droneSpark: {fileID: 8300000, guid: 634b6e4a1cb3ff948a2f27419abcfff5, type: 3}
   waterSplashSounds: []
+  droneCanvas: {fileID: 7508661302445170869}
 --- !u!58 &3520770419081319462
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -762,3 +770,34 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &9085847439936640015
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4048772405599224149}
+  m_Layer: 8
+  m_Name: Shoot Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4048772405599224149
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9085847439936640015}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.093, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5860845210328586911}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
