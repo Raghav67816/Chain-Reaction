@@ -23,6 +23,8 @@ You are in a data center. There are drones around you. And you have..... water b
 
 Collect the parts, create new gadgets and fight other powerful machine, solve puzzles and escape.
 
+[Gameplay Video](https://youtu.be/9xBzemmouT8)
+
 ## Current Development
  - Physics based player movement.
  - Inventory Manager

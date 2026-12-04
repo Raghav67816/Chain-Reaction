@@ -47,7 +47,6 @@ public class Drone : MonoBehaviour
     [Header("UI")]
     public GameObject droneCanvas;
 
-
     // angles
     private float currentAngle;
     private float targetAngle;
@@ -56,9 +55,12 @@ public class Drone : MonoBehaviour
     // state
     private bool canMove = false;
     private bool isPlayerFound = false;
+    private bool isShooting = false;
 
     // internal references
     private GameObject player;
+    private float shootInterval;
+    private float bulletSpeed;
 
     void Start()
     {
@@ -71,7 +73,8 @@ public class Drone : MonoBehaviour
 
         dropBag = FindObjectsByType<PartsDrop>()[0];
 
-        // playerLayer = LayerMask.NameToLayer("Player");
+        shootInterval = Random.Range(0f, 1f);
+        bulletSpeed = Random.Range(0f, 5f);
     }
 
     void Update()
@@ -105,7 +108,32 @@ public class Drone : MonoBehaviour
 
             currentAngle = Mathf.MoveTowardsAngle(currentAngle, newAngle, 10f * 50f * Time.deltaTime);
             scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
+
+            if (!isShooting)
+            {
+                StartCoroutine(ShootPlayer());
+            }
         }
+    }
+
+    IEnumerator ShootPlayer()
+    {
+        while(player != null && isPlayerFound)
+        {
+            isShooting = true;
+            yield return new WaitForSeconds(shootInterval);
+            GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+
+            bullet.AddComponent<DroneBullet>();
+
+            Vector2 playerDir = (Vector2)droneBody.transform.position - (Vector2)player.transform.position;
+
+            Rigidbody2D bulletBody = bullet.GetComponent<Rigidbody2D>();
+            bulletBody.linearVelocity = playerDir * -bulletSpeed;
+        }
+
+        isShooting = false;
+        StopCoroutine(ShootPlayer());
     }
 
     void FixedUpdate()

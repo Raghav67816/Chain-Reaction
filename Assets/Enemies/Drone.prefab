@@ -367,7 +367,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   shootPoint: {fileID: 9085847439936640015}
-  bulletPrefab: {fileID: 594329660349594521, guid: 0714fb51eba87e54d9734a96272112ef, type: 3}
+  bulletPrefab: {fileID: 4193405791397574961, guid: 5d933811dddf23a4097e0290c26d9129, type: 3}
   playerLayer:
     serializedVersion: 2
     m_Bits: 128
