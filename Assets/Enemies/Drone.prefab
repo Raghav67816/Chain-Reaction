@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5234712072263128540}
   - component: {fileID: 5760566240369331754}
   - component: {fileID: 6054487795124876327}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Scan Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}

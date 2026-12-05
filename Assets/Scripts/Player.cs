@@ -315,6 +315,7 @@ public class Player : MonoBehaviour
 
         if(playerHealth <= 0f)
         {
+            animator.SetBool("isDead", true);
             OnPlayerDead.Invoke(true);
         }
     }
