@@ -29,7 +29,6 @@ public class GameOver : MonoBehaviour
 
     private void ShowGameOver(bool dummy = true)
     {
-        Time.timeScale = 0f;
         gameOverCanvas.SetActive(true);
 
         Cursor.lockState = CursorLockMode.None;
@@ -41,6 +40,7 @@ public class GameOver : MonoBehaviour
 
     void OnRestartPressed(int dummy)
     {
+        Time.timeScale = 1f;
         gameOverCanvas.SetActive(false);
         playerStatsPanel.SetActive(true);
 
