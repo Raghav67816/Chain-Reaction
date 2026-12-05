@@ -29,13 +29,16 @@ public class MainMenu : MonoBehaviour
     
     [Header("Panels")]
     public GameObject controlsMenu;
+    public GameObject fadePanel;
 
     private Vector2 newDronePos;
     private HoverAnimation hoverAnimation;
+    private SceneTransition sceneTransition;
 
     void Start()
     {
         hoverAnimation = drone.gameObject.GetComponent<HoverAnimation>();
+        sceneTransition = fadePanel.GetComponent<SceneTransition>();
 
         Cursor.SetCursor(cursor, Camera.main.transform.position, CursorMode.Auto);
         StartCoroutine(FindNewPos());
@@ -84,8 +87,12 @@ public class MainMenu : MonoBehaviour
 
     public void OnPlayClicked()
     {
+        fadePanel.SetActive(true);
         playBtn.enabled = false;
         audioSource.PlayOneShot(clickSound);
+        
+        sceneTransition.FadeIn();
+
         StartCoroutine(PlayMessage());
     }
 
