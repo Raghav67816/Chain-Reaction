@@ -21,17 +21,22 @@ public class GameOver : MonoBehaviour
 
     void OnTriggerExit2D(Collider2D collision)
     {
-        if(collision.gameObject.layer == playerLayer)
+        if (collision.gameObject.layer == playerLayer)
         {
-            Time.timeScale = 0f;
-            gameOverCanvas.SetActive(true);
-
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.SetCursor(styledCursor, transform.position, CursorMode.Auto);
-            Cursor.visible = true;
-
-            playerStatsPanel.SetActive(false);
+            ShowGameOver();
         }
+    }
+
+    private void ShowGameOver(bool dummy = true)
+    {
+        Time.timeScale = 0f;
+        gameOverCanvas.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.SetCursor(styledCursor, transform.position, CursorMode.Auto);
+        Cursor.visible = true;
+
+        playerStatsPanel.SetActive(false);
     }
 
     void OnRestartPressed(int dummy)
@@ -45,10 +50,12 @@ public class GameOver : MonoBehaviour
     void OnEnable()
     {
         GameOverFunctions.OnRestartPressed += OnRestartPressed;
+        Player.OnPlayerDead += ShowGameOver;
     }
 
     void OnDisable()
     {
         GameOverFunctions.OnRestartPressed -= OnRestartPressed;
+        Player.OnPlayerDead -= ShowGameOver;
     }
 }

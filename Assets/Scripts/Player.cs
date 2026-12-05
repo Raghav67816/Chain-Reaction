@@ -18,6 +18,7 @@ public class Player : MonoBehaviour
 
     // Events
     public static event Action<Sprite> OnItemUsed;
+    public static event Action<bool> OnPlayerDead;
     public static event Action<bool> OnPausePressed;
 
     // for development only
@@ -307,6 +308,17 @@ public class Player : MonoBehaviour
         activeItemTag = tag;
     }
 
+    void TakeDamage(float damage)
+    {
+        playerHealth -= damage;
+        StartCoroutine(DecreaseSlider(healthSlider, playerHealth));
+
+        if(playerHealth <= 0f)
+        {
+            OnPlayerDead.Invoke(true);
+        }
+    }
+
     void OnShoot(InputAction.CallbackContext ctx)
     {
         if (crosshair != null && activeItemSprite.sprite != null)
@@ -379,6 +391,9 @@ public class Player : MonoBehaviour
     {
         Time.timeScale = 1f;
         transform.position = startPosition;
+
+        playerHealth = 100f;
+        StartCoroutine(IncreaseSlider(healthSlider, playerHealth));
     }
 
 
@@ -400,6 +415,8 @@ public class Player : MonoBehaviour
 
         Bomb.OnBombDropped -= OnBombDropped;
 
+        DroneBullet.OnDroneBulletHitPlayer -= TakeDamage;
+
         playerControls.Disable();
     }
 
@@ -418,6 +435,8 @@ public class Player : MonoBehaviour
 
         Bomb.OnBombDropped += OnBombDropped;
         Bomb.OnPlayerWithinRadius += OnPlayerHitByBomb;
+
+        DroneBullet.OnDroneBulletHitPlayer += TakeDamage;
 
         playerControls.Enable();
     }

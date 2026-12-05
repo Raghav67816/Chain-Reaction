@@ -73,8 +73,7 @@ public class Drone : MonoBehaviour
 
         dropBag = FindObjectsByType<PartsDrop>()[0];
 
-        shootInterval = Random.Range(0f, 1f);
-        bulletSpeed = Random.Range(0f, 5f);
+        shootInterval = Random.Range(0.5f, 2f);
     }
 
     void Update()
@@ -122,13 +121,14 @@ public class Drone : MonoBehaviour
         {
             isShooting = true;
             yield return new WaitForSeconds(shootInterval);
-            GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+            GameObject bullet = Instantiate(bulletPrefab, shootPoint.transform.position, Quaternion.identity);
 
             bullet.AddComponent<DroneBullet>();
 
             Vector2 playerDir = (Vector2)droneBody.transform.position - (Vector2)player.transform.position;
 
             Rigidbody2D bulletBody = bullet.GetComponent<Rigidbody2D>();
+            bulletSpeed = Random.Range(0f, 5f);
             bulletBody.linearVelocity = playerDir * -bulletSpeed;
         }
 
