@@ -383,9 +383,8 @@ MonoBehaviour:
   maxHealth: 100
   healthBar: {fileID: 479290446764886357}
   blastEffect: {fileID: 6438660845412631046, guid: 715def3635e948d469333f00199b457e, type: 3}
-  droneHit: {fileID: 8300000, guid: 0966795a9c001c345a43a54ba4caba6d, type: 3}
+  droneSpark: {fileID: 8300000, guid: fb6ebba69ef875f4b89e1dee20e3ef82, type: 3}
   droneShoot: {fileID: 8300000, guid: f5cfdcb8930f8e347b8dbf40abe148e5, type: 3}
-  droneSpark: {fileID: 8300000, guid: 634b6e4a1cb3ff948a2f27419abcfff5, type: 3}
   waterSplashSounds:
   - {fileID: 8300000, guid: 11ad88e092f03504b8f02b775b80c33f, type: 3}
   droneCanvas: {fileID: 7508661302445170869}
