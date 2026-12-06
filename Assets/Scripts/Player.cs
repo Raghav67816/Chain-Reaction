@@ -298,7 +298,9 @@ public class Player : MonoBehaviour
             Instantiate(eatBurst, collision.transform.position, Quaternion.identity);
             Destroy(collision.gameObject);
 
-            StartCoroutine(IncreaseSlider(gasSlider, playerBody.mass * 2 / 100));
+            float someValue = playerBody.mass * 2 / 100;
+            Debug.LogError($"Gas Slider Value: ${someValue}");
+            StartCoroutine(IncreaseSlider(gasSlider, playerBody.mass * 2 / 10));
         }
     }
 

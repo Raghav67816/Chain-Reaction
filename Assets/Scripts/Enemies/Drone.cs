@@ -20,6 +20,10 @@ public class Drone : MonoBehaviour
     public LayerMask playerLayer;
     [Range(0f, 5f)] public float attackInterval = .5f;
 
+    [Header("Patrol")]
+    public float maxOffsetX;
+    public float maxOffsetY;
+
     [Header("Lighting")]
     public Light2D scanLight;
     [Range(0f, 360f)] public float angle;
@@ -54,6 +58,7 @@ public class Drone : MonoBehaviour
 
     // state
     private bool canMove = false;
+    private bool isPatrolling = false;
     private bool isPlayerFound = false;
     private bool isShooting = false;
 
