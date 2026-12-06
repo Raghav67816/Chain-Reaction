@@ -1,4 +1,3 @@
-using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -17,7 +16,7 @@ public class Bomber : MonoBehaviour
     public Transform dropPoint;
 
     [Header("Sound effects")]
-    public AudioClip blastSoundEffect;
+    public AudioClip[] blastSoundEffects;
 
     [Header("Animation")]
     public Animator bomberAnimator;
@@ -36,7 +35,9 @@ public class Bomber : MonoBehaviour
         bomberAnimator.enabled = false;
         bombScript = bomb.AddComponent<Bomb>();
 
-        bombScript.InitBomb(4f, 8f, hitEffect, blastSoundEffect);
+        int random = Random.Range(0, blastSoundEffects.Length);
+
+        bombScript.InitBomb(4f, 8f, hitEffect, blastSoundEffects[random]);
     }
 
     void Update()

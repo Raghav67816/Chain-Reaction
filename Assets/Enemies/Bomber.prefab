@@ -141,10 +141,13 @@ MonoBehaviour:
   bomberBody: {fileID: 8849786986012206494}
   bomb: {fileID: 3304270521411260052}
   dropPoint: {fileID: 6361331496986541769}
-  blastSoundEffect: {fileID: 8300000, guid: a652877b012108e41871f867ada9f176, type: 3}
+  blastSoundEffects:
+  - {fileID: 8300000, guid: 954ac76a388c5ff4caa5333209fa786c, type: 3}
+  - {fileID: 8300000, guid: e2f5bb6a6f6171347a3ab4c90531f0f7, type: 3}
+  - {fileID: 8300000, guid: 9568ef13b8233514aa5d5d16610356e1, type: 3}
   bomberAnimator: {fileID: 5272800615621035040}
   bombAnimator: {fileID: 983331491377646273}
-  impulseSource: {fileID: 0}
+  impulseSource: {fileID: 6327187294697558822}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64

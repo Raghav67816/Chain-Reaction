@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class GameOver : MonoBehaviour
@@ -12,7 +13,12 @@ public class GameOver : MonoBehaviour
     [Header("Cursor")]
     public Texture2D styledCursor;
 
+    [Header("Sounds")]
+    public AudioClip gameOverSound;
+
     private LayerMask playerLayer;
+
+    public static event Action<bool> OnGameOver;
 
     void Start()
     {
@@ -36,6 +42,10 @@ public class GameOver : MonoBehaviour
         Cursor.visible = true;
 
         playerStatsPanel.SetActive(false);
+
+        OnGameOver.Invoke(true);
+
+        AudioSource.PlayClipAtPoint(gameOverSound, Camera.main.transform.position);
     }
 
     void OnRestartPressed(int dummy)

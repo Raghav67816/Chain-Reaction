@@ -399,6 +399,10 @@ public class Player : MonoBehaviour
         StartCoroutine(IncreaseSlider(healthSlider, playerHealth));
     }
 
+    void OnGameOver(bool dummy)
+    {
+        gameObject.SetActive(false);
+    }
 
     void OnDisable()
     {
@@ -420,6 +424,8 @@ public class Player : MonoBehaviour
 
         DroneBullet.OnDroneBulletHitPlayer -= TakeDamage;
 
+        GameOver.OnGameOver -= OnGameOver;
+
         playerControls.Disable();
     }
 
@@ -438,6 +444,8 @@ public class Player : MonoBehaviour
 
         Bomb.OnBombDropped += OnBombDropped;
         Bomb.OnPlayerWithinRadius += OnPlayerHitByBomb;
+
+        GameOver.OnGameOver += OnGameOver;
 
         DroneBullet.OnDroneBulletHitPlayer += TakeDamage;
 

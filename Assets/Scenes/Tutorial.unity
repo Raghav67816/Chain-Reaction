@@ -3726,7 +3726,7 @@ Transform:
   m_GameObject: {fileID: 853433975}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.5540724, y: 0.50979, z: -10}
+  m_LocalPosition: {x: -6.3121424, y: 0.50997996, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12667,6 +12667,7 @@ MonoBehaviour:
   gameOverCanvas: {fileID: 200026822}
   playerStatsPanel: {fileID: 916718527}
   styledCursor: {fileID: 2800000, guid: d2f80cce4c7471e48aaf31dee55db6ea, type: 3}
+  gameOverSound: {fileID: 8300000, guid: 2b9ebadb79ef993499a10c5de6f8b727, type: 3}
 --- !u!1 &1357836059
 GameObject:
   m_ObjectHideFlags: 0
@@ -15821,6 +15822,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   inventoryHotbar: {fileID: 1522661781}
+  bgAudioSource: {fileID: 1653614399}
 --- !u!1 &1861458717
 GameObject:
   m_ObjectHideFlags: 0
