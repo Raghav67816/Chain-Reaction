@@ -43,9 +43,8 @@ public class Drone : MonoBehaviour
     public GameObject blastEffect;
 
     [Header("Sounds")]
-    public AudioClip droneHit;
-    public AudioClip droneShoot;
     public AudioClip droneSpark;
+    public AudioClip droneShoot;
     public AudioClip[] waterSplashSounds;
 
     [Header("UI")]
@@ -134,6 +133,9 @@ public class Drone : MonoBehaviour
 
             Rigidbody2D bulletBody = bullet.GetComponent<Rigidbody2D>();
             bulletSpeed = Random.Range(0f, 5f);
+
+            AudioSource.PlayClipAtPoint(droneShoot, droneBody.transform.position);
+
             bulletBody.linearVelocity = playerDir * -bulletSpeed;
         }
 
@@ -214,7 +216,7 @@ public class Drone : MonoBehaviour
             AudioSource.PlayClipAtPoint(waterSplashSounds[r], Camera.main.transform.position);
         }
 
-        AudioSource.PlayClipAtPoint(droneHit, Camera.main.transform.position);
+        AudioSource.PlayClipAtPoint(waterSplashSounds[0], Camera.main.transform.position);
         Destroy(hitObject);
     }
 

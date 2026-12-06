@@ -34,6 +34,9 @@ public class Player : MonoBehaviour
     public List<AudioClip> jumpSounds;
     public List<AudioClip> walkSounds;
     public List<AudioClip> heliSounds;
+    public AudioClip throwSound;
+    public AudioClip foodSound;
+    public AudioClip itemCollectSound;
 
     [Header("Body")]
     public float playerHealth = 100f;
@@ -278,6 +281,7 @@ public class Player : MonoBehaviour
 
         if (item != null)
         {
+            AudioSource.PlayClipAtPoint(itemCollectSound, item.gameObject.transform.position);
             OnItemInteraction.Invoke(item.item, item.gameObject);
         }
 
@@ -285,8 +289,6 @@ public class Player : MonoBehaviour
         {
             playerBody.mass += foodItem.foodData.massValue / 1000;
             float retardValue = Mathf.Abs(foodItem.foodData.massValue / 1000);
-
-            Debug.Log($"Ate {foodItem.foodData.name}, got {foodItem.foodData.massValue} g, mass is now {playerBody.mass}");
 
             if (moveSpeed - retardValue >= 0f)
             {
@@ -296,6 +298,7 @@ public class Player : MonoBehaviour
             massValue.text = $"{Mathf.Round(playerBody.mass)} KG";
 
             Instantiate(eatBurst, collision.transform.position, Quaternion.identity);
+            playerAudio.PlayOneShot(foodSound);
             Destroy(collision.gameObject);
 
             float someValue = playerBody.mass * 2 / 100;
@@ -354,6 +357,8 @@ public class Player : MonoBehaviour
                 );
 
                 proj.Launch(finalPos - vector);
+
+                playerAudio.PlayOneShot(throwSound);
 
                 OnItemUsed.Invoke(activeItemSprite.sprite);
             }

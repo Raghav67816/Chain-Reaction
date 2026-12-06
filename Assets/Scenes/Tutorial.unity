@@ -14364,6 +14364,9 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 954ac76a388c5ff4caa5333209fa786c, type: 3}
   - {fileID: 8300000, guid: e2f5bb6a6f6171347a3ab4c90531f0f7, type: 3}
   - {fileID: 8300000, guid: 9568ef13b8233514aa5d5d16610356e1, type: 3}
+  throwSound: {fileID: 8300000, guid: ccfb1c1134e8a9c48b000cce538d8eed, type: 3}
+  foodSound: {fileID: 8300000, guid: f6987e30cce6def4db4276928f46493f, type: 3}
+  itemCollectSound: {fileID: 8300000, guid: c9b8557f4b0ade24286757baac324740, type: 3}
   playerHealth: 100
   playerMass: 80
   foot: {fileID: 224681683}
