@@ -12712,6 +12712,7 @@ GameObject:
   - component: {fileID: 1391118769}
   - component: {fileID: 1391118768}
   - component: {fileID: 1391118770}
+  - component: {fileID: 1391118771}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -12788,8 +12789,8 @@ Transform:
   m_GameObject: {fileID: 1391118767}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 50.9, y: -2.424, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalPosition: {x: 50.9, y: -1.88, z: 0}
+  m_LocalScale: {x: 3, y: 4, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -12816,6 +12817,23 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1391118771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391118767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c36c16a96ea87f846abfa65d2bf2906c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  detectionRadius: 3.86
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  LevelCompleteSound: {fileID: 8300000, guid: 8418f8adbb273c3498f8e7cbcece3cbd, type: 3}
 --- !u!1 &1411162286
 GameObject:
   m_ObjectHideFlags: 0
