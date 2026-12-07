@@ -282,7 +282,11 @@ public class Player : MonoBehaviour
         if (item != null)
         {
             AudioSource.PlayClipAtPoint(itemCollectSound, item.gameObject.transform.position);
-            OnItemInteraction.Invoke(item.item, item.gameObject);
+            
+            for(int i=0; i<item.value; i++)
+            {
+                OnItemInteraction.Invoke(item.item, item.gameObject);
+            }
         }
 
         if (foodItem != null)

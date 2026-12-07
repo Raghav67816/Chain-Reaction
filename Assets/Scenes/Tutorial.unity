@@ -15235,6 +15235,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemMono
   item: {fileID: 11400000, guid: b0772fccec578fc42972e1159920ee2e, type: 2}
+  value: 1
 --- !u!114 &1694308850
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15910,6 +15911,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemMono
   item: {fileID: 11400000, guid: b0772fccec578fc42972e1159920ee2e, type: 2}
+  value: 4
 --- !u!114 &1861458721
 MonoBehaviour:
   m_ObjectHideFlags: 0
