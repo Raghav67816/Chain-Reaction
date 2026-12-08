@@ -440,7 +440,7 @@ public class Player : MonoBehaviour
 
         GameOver.OnGameOver -= OnGameOver;
 
-        Door.OnDoorOpen -= OnLevelComplete;
+        Door.OnLevelCompleted -= OnLevelComplete;
 
         playerControls.Disable();
     }
@@ -465,7 +465,7 @@ public class Player : MonoBehaviour
 
         DroneBullet.OnDroneBulletHitPlayer += TakeDamage;
 
-        Door.OnDoorOpen += OnLevelComplete;
+        Door.OnLevelCompleted += OnLevelComplete;
 
         playerControls.Enable();
     }

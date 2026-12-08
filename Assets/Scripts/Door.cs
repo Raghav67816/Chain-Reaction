@@ -10,7 +10,7 @@ public class Door : MonoBehaviour
     public AudioClip levelCompleteSound;
 
     // events
-    public static event Action<bool> OnDoorOpen;
+    public static event Action<bool> OnLevelCompleted;
     public static event Action<bool> RequestLevelStatus; // only to be subsribed by level manager
 
     private bool isPlayerNear = false;
@@ -47,7 +47,7 @@ public class Door : MonoBehaviour
 
     public void DoorOpen()
     {
-        OnDoorOpen.Invoke(true);
+        OnLevelCompleted.Invoke(true);
     }
 
     void OnEnable()
