@@ -8,10 +8,14 @@ public class Door : MonoBehaviour
 
     public LayerMask playerLayer;
     public AudioClip levelCompleteSound;
-    public static event Action<bool> OnLevelComplete;
+
+    // events
+    public static event Action<bool> OnDoorOpen;
+    public static event Action<bool> RequestLevelStatus; // only to be subsribed by level manager
 
     private bool isPlayerNear = false;
     private bool isDoorOpen = false;
+    private bool canOpenDoor = false;
     private Animator animator;
 
     void Start()
@@ -24,12 +28,37 @@ public class Door : MonoBehaviour
         isPlayerNear = Physics2D.OverlapCircle(transform.position, detectionRadius, playerLayer);
         if (isPlayerNear && !isDoorOpen)
         {
-            animator.SetBool("isPlayerNear", isPlayerNear);
-            OnLevelComplete?.Invoke(true);
+            RequestLevelStatus.Invoke(true);
 
-            AudioSource.PlayClipAtPoint(levelCompleteSound, Camera.main.transform.position);
-            isDoorOpen = true;
+            if (canOpenDoor)
+            {
+                animator.SetBool("isPlayerNear", isPlayerNear);
+
+                AudioSource.PlayClipAtPoint(levelCompleteSound, Camera.main.transform.position);
+                isDoorOpen = true;
+            }
         }
+    }
+
+    void OnRequestReply(bool canOpen)
+    {
+        canOpenDoor = canOpen;
+    }
+
+    public void DoorOpen()
+    {
+        OnDoorOpen.Invoke(true);
+    }
+
+    void OnEnable()
+    {
+        Tutorial.OnStatusReply += OnRequestReply;
+    }
+
+
+    void OnDisable()
+    {
+        Tutorial.OnStatusReply -= OnRequestReply;
     }
 
     void OnDrawGizmos()

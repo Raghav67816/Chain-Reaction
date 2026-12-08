@@ -399,6 +399,11 @@ public class Player : MonoBehaviour
         DecreaseSlider(healthSlider, playerHealth);
     }
 
+    void OnLevelComplete(bool dummy)
+    {
+        gameObject.SetActive(false);
+    }
+
     void OnReplay(int dummyData)
     {
         Time.timeScale = 1f;
@@ -435,6 +440,8 @@ public class Player : MonoBehaviour
 
         GameOver.OnGameOver -= OnGameOver;
 
+        Door.OnDoorOpen -= OnLevelComplete;
+
         playerControls.Disable();
     }
 
@@ -457,6 +464,8 @@ public class Player : MonoBehaviour
         GameOver.OnGameOver += OnGameOver;
 
         DroneBullet.OnDroneBulletHitPlayer += TakeDamage;
+
+        Door.OnDoorOpen += OnLevelComplete;
 
         playerControls.Enable();
     }
