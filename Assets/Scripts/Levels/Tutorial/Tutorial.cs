@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using UnityEngine;
 
 public class Tutorial : MonoBehaviour
@@ -8,8 +7,8 @@ public class Tutorial : MonoBehaviour
     public GameObject inventoryHotbar;
     public AudioSource bgAudioSource;
 
-    public GameObject projectilesParent;
-    public GameObject dronesParent;
+    public Drone[] drones;
+    public Projectile[] projectiles;
 
     public static event Action<bool> OnStatusReply;
 
@@ -23,34 +22,20 @@ public class Tutorial : MonoBehaviour
         inventoryHotbar.SetActive(true);
     }
 
-    void OnRequestLevelScene(bool dummy)
+    void OnLevelStatusRequested(bool dummy)
     {
-        GameObject[] projectiles = {};
-        GameObject[] drones = {};
+        drones = FindObjectsByType<Drone>();
+        projectiles = FindObjectsByType<Projectile>();
 
-        foreach(Transform child in projectilesParent.transform)
-        {
-            GameObject childObject = child.gameObject;
-            projectiles.Append(childObject);
-        }
+        Debug.Log($"Lengths: {drones.Length} and {projectiles.Length}");
 
-        foreach(Transform child in dronesParent.transform)
-        {
-            GameObject childObject = child.gameObject;
-            drones.Append(childObject);
-        }
-
-        Debug.Log($"Length of drones: {drones.Length}");
-        Debug.Log($"Length of projectiles: {projectiles.Length}");
-
-        if(projectiles.Length == 0 && drones.Length == 0)
-        {
-            OnStatusReply.Invoke(true);
-        }
-
-        else
+        if(drones.Length > 0 || projectiles.Length > 0)
         {
             OnStatusReply.Invoke(false);
+        }
+        else
+        {
+            OnStatusReply.Invoke(true);
         }
     }
 
@@ -63,13 +48,13 @@ public class Tutorial : MonoBehaviour
     {
         HRCCollider.OnPlayerInHRC += OnPlayerInHRC;
         GameOver.OnGameOver += OnGameOver;
-        Door.RequestLevelStatus += OnRequestLevelScene;
+        Door.RequestLevelStatus += OnLevelStatusRequested;
     }
 
     void OnDisable()
     {
         HRCCollider.OnPlayerInHRC -= OnPlayerInHRC;
         GameOver.OnGameOver -= OnGameOver;
-        Door.RequestLevelStatus -= OnRequestLevelScene;
+        Door.RequestLevelStatus -= OnLevelStatusRequested;
     }
 }

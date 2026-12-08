@@ -55,7 +55,6 @@ public class Door : MonoBehaviour
         Tutorial.OnStatusReply += OnRequestReply;
     }
 
-
     void OnDisable()
     {
         Tutorial.OnStatusReply -= OnRequestReply;

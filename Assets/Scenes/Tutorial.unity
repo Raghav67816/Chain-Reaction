@@ -1750,7 +1750,7 @@ Transform:
   m_GameObject: {fileID: 299433395}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.6, y: 0.54999995, z: -10}
+  m_LocalPosition: {x: 40.5, y: 0.54999995, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1995,7 +1995,7 @@ Transform:
   m_GameObject: {fileID: 408975949}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 44.02652, y: 22.34787, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3859,11 +3859,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5860845210328586911, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.9598427
+      value: 42.68
       objectReference: {fileID: 0}
     - target: {fileID: 5860845210328586911, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -19.61787
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 5860845210328586911, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3939,7 +3939,7 @@ Transform:
   m_GameObject: {fileID: 853433975}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 46.599987, y: 0.54965997, z: -10}
+  m_LocalPosition: {x: 40.500004, y: 0.54508, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14827,7 +14827,7 @@ Transform:
   m_GameObject: {fileID: 1591087740}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 46.6, y: -1.45, z: 0}
+  m_LocalPosition: {x: 40.5, y: -1.45, z: 0}
   m_LocalScale: {x: 3.9180548, y: 3.4409616, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16173,8 +16173,8 @@ MonoBehaviour:
     m_Bits: 128
   inventoryHotbar: {fileID: 1522661781}
   bgAudioSource: {fileID: 1653614399}
-  projectilesParent: {fileID: 1542978023}
-  dronesParent: {fileID: 408975949}
+  drones: []
+  projectiles: []
 --- !u!1 &1861458717
 GameObject:
   m_ObjectHideFlags: 0
