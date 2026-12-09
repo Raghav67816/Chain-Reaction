@@ -14731,6 +14731,7 @@ MonoBehaviour:
   gasSlider: {fileID: 420425137}
   crosshair: {fileID: 1099537023}
   massValue: {fileID: 1529979837}
+  healthPopEffect: {fileID: 9015559207466216976, guid: 3420b63667c837f4bb4be40de2e34d90, type: 3}
 --- !u!50 &1591087746
 Rigidbody2D:
   serializedVersion: 5
