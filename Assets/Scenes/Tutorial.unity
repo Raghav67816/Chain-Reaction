@@ -3898,6 +3898,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8653237038554403571, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: health
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653237038554403571, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: bulletPrefab
       value: 
       objectReference: {fileID: 594329660349594521, guid: 0714fb51eba87e54d9734a96272112ef, type: 3}

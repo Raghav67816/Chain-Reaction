@@ -34,6 +34,8 @@ public class Door : MonoBehaviour
             {
                 animator.SetBool("isPlayerNear", isPlayerNear);
 
+                OnLevelCompleted.Invoke(true);
+                
                 AudioSource.PlayClipAtPoint(levelCompleteSound, Camera.main.transform.position);
                 isDoorOpen = true;
             }
@@ -43,11 +45,6 @@ public class Door : MonoBehaviour
     void OnRequestReply(bool canOpen)
     {
         canOpenDoor = canOpen;
-    }
-
-    public void DoorOpen()
-    {
-        OnLevelCompleted.Invoke(true);
     }
 
     void OnEnable()

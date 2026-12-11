@@ -231,7 +231,7 @@ public class Player : MonoBehaviour
     {
         if (gasSlider.value > 0f)
         {
-            float thrust = gasSlider.value * 500f;
+            float thrust = gasSlider.value * 100;
             Vector2 direction = isFacingRight ? transform.right : -transform.right;
 
             playerBody.AddForce(
@@ -402,7 +402,6 @@ public class Player : MonoBehaviour
     {
         float damage = Mathf.Abs(targetObj.transform.position.magnitude - gameObject.transform.position.magnitude);
         float clamped = Mathf.Clamp(damage, 5f, 20f);
-        Debug.LogError($"player was hit by bomb: {clamped} and {playerHealth - clamped}");
 
         playerHealth -= clamped + baseDamage;
         DecreaseSlider(healthSlider, playerHealth);
@@ -410,7 +409,8 @@ public class Player : MonoBehaviour
 
     void OnLevelComplete(bool dummy)
     {
-        gameObject.SetActive(false);
+        // playerBody.gameObject.SetActive(false);
+        Debug.LogError("LEVEL FINISHED");
     }
 
     void OnReplay(int dummyData)
