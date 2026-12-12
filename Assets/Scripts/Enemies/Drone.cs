@@ -21,8 +21,8 @@ public class Drone : MonoBehaviour
     [Range(0f, 5f)] public float attackInterval = .5f;
 
     [Header("Patrol")]
-    public float maxOffsetX;
-    public float maxOffsetY;
+    public Vector3 areaDimension;
+    public Vector3 centerOffset;
 
     [Header("Lighting")]
     public Light2D scanLight;
@@ -174,9 +174,14 @@ public class Drone : MonoBehaviour
             );
         }
 
-        else
+        if (isPatrolling)
         {
-            droneBody.linearVelocity = Vector2.zero;
+            Vector2 direction = (GetNewPatrolPos() - droneBody.position).normalized;
+            droneBody.linearVelocity = Vector2.MoveTowards(
+                droneBody.linearVelocity,
+                direction * 8f,
+                12f * Time.fixedDeltaTime
+            );
         }
     }
 
@@ -187,13 +192,6 @@ public class Drone : MonoBehaviour
             targetAngle = Random.Range(-360f, 360f);
             yield return new WaitForSeconds(2f);
         }
-    }
-
-    void OnDrawGizmos()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(scanLight.transform.position, scanRadius);
-        Gizmos.DrawWireSphere(transform.position, 1f);
     }
 
     void TakeDamage(GameObject obj, GameObject hitObject, float damage)
@@ -218,6 +216,22 @@ public class Drone : MonoBehaviour
 
         AudioSource.PlayClipAtPoint(waterSplashSounds[0], Camera.main.transform.position);
         Destroy(hitObject);
+    }
+
+    Vector2 GetNewPatrolPos()
+    {
+        Vector2 relativeBox = areaDimension - centerOffset;
+        Vector2 box = (Vector2)transform.position + relativeBox;
+
+        float x = Random.Range(-box.x, box.x);
+        float y = Random.Range(-box.y, box.y);
+
+        return new Vector2(x, y);
+    }
+
+    void Patrol()
+    {
+        
     }
 
     IEnumerator DrainScanLight()
@@ -264,6 +278,16 @@ public class Drone : MonoBehaviour
         Destroy(effect);
         Destroy(gameObject);
     }
+
+        void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+
+        Gizmos.DrawWireCube(transform.position + centerOffset, areaDimension);
+        Gizmos.DrawWireSphere(scanLight.transform.position, scanRadius);
+        Gizmos.DrawWireSphere(transform.position, 1f);
+    }
+
 
     public void MoveDrone()
     {

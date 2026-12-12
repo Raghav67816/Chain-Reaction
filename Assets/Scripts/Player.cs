@@ -409,7 +409,6 @@ public class Player : MonoBehaviour
 
     void OnLevelComplete(bool dummy)
     {
-        // playerBody.gameObject.SetActive(false);
         Debug.LogError("LEVEL FINISHED");
     }
 
