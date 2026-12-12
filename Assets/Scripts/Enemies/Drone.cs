@@ -57,7 +57,7 @@ public class Drone : MonoBehaviour
 
     // state
     private bool canMove = false;
-    private bool isPatrolling = false;
+    private bool isPatrolling = true; // default state
     private bool isPlayerFound = false;
     private bool isShooting = false;
 
@@ -65,6 +65,9 @@ public class Drone : MonoBehaviour
     private GameObject player;
     private float shootInterval;
     private float bulletSpeed;
+
+    private Vector2 patrolOrigin;
+
 
     void Start()
     {
@@ -78,6 +81,8 @@ public class Drone : MonoBehaviour
         dropBag = FindObjectsByType<PartsDrop>()[0];
 
         shootInterval = Random.Range(0.5f, 2f);
+
+        patrolOrigin = transform.position;
     }
 
     void Update()
@@ -185,6 +190,17 @@ public class Drone : MonoBehaviour
         }
     }
 
+    Vector2 GetNewPatrolPos()
+    {
+        Vector2 vector = (areaDimension - centerOffset) * .5f;
+        Vector2 center = patrolOrigin + (Vector2)centerOffset;
+
+        float x = Random.Range(center.x - vector.x, center.x + vector.x);
+        float y = Random.Range(center.y - vector.y, center.y + vector.y);
+
+        return new Vector2(x, y);
+    }
+
     IEnumerator GenerateRandomLookUpAngles()
     {
         while (true)
@@ -218,21 +234,6 @@ public class Drone : MonoBehaviour
         Destroy(hitObject);
     }
 
-    Vector2 GetNewPatrolPos()
-    {
-        Vector2 relativeBox = areaDimension - centerOffset;
-        Vector2 box = (Vector2)transform.position + relativeBox;
-
-        float x = Random.Range(-box.x, box.x);
-        float y = Random.Range(-box.y, box.y);
-
-        return new Vector2(x, y);
-    }
-
-    void Patrol()
-    {
-        
-    }
 
     IEnumerator DrainScanLight()
     {
