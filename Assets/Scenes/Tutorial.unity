@@ -14722,6 +14722,7 @@ MonoBehaviour:
   eatBurst: {fileID: 1385822734926237909, guid: 8ec85f3e0e716fb47bc8298e50882cd9, type: 3}
   landEffect: {fileID: 8964942549916876851, guid: 7794cb74a9f580f48a411c48904ab79a, type: 3}
   dashEffect: {fileID: 1208504022389502890, guid: 39519bbcbe82e72408776b4377686c65, type: 3}
+  floatingText: {fileID: 9015559207466216976, guid: 3420b63667c837f4bb4be40de2e34d90, type: 3}
   jumpSounds:
   - {fileID: 8300000, guid: 4dd3709bc57e142658a6b53f15346ce6, type: 3}
   - {fileID: 8300000, guid: 205be67afd3eb43a18e9e78c60a271f1, type: 3}
@@ -14755,7 +14756,6 @@ MonoBehaviour:
   gasSlider: {fileID: 420425137}
   crosshair: {fileID: 1099537023}
   massValue: {fileID: 1529979837}
-  healthPopEffect: {fileID: 9015559207466216976, guid: 3420b63667c837f4bb4be40de2e34d90, type: 3}
 --- !u!50 &1591087746
 Rigidbody2D:
   serializedVersion: 5

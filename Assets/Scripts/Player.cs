@@ -29,6 +29,7 @@ public class Player : MonoBehaviour
     public ParticleSystem eatBurst;
     public ParticleSystem landEffect;
     public ParticleSystem dashEffect;
+    public GameObject floatingText;
 
     [Header("Sounds")]
     public List<AudioClip> jumpSounds;
@@ -67,10 +68,9 @@ public class Player : MonoBehaviour
     public Slider gasSlider;
     public Image crosshair;
     public TMP_Text massValue;
-    public GameObject healthPopEffect;
 
     private SpriteRenderer activeItemSprite;
-    private Vector3 healthPopOffset = new Vector3(0, 0.5f, 0f);
+    private Vector3 floatingTextOffset = new Vector3(0, 0.5f, 0f);
 
     void Awake()
     {
@@ -324,8 +324,8 @@ public class Player : MonoBehaviour
         playerHealth -= damage;
         StartCoroutine(DecreaseSlider(healthSlider, playerHealth));
 
-        GameObject damageText = Instantiate(healthPopEffect, transform.position + healthPopOffset, Quaternion.identity);
-        TextMeshProUGUI textObj = damageText.GetComponent<TextMeshProUGUI>();
+        GameObject damageText = Instantiate(floatingText, transform.position + floatingTextOffset, Quaternion.identity);
+        TMP_Text textObj = damageText.GetComponentInChildren<TMP_Text>();
 
         textObj.text = $"- {Mathf.RoundToInt(damage)}";
 
