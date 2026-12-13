@@ -453,6 +453,7 @@ GameObject:
   - component: {fileID: 37061011}
   - component: {fileID: 37061010}
   - component: {fileID: 37061012}
+  - component: {fileID: 37061013}
   m_Layer: 5
   m_Name: Finished
   m_TagString: Untagged
@@ -543,6 +544,20 @@ MonoBehaviour:
   quitText: {fileID: 682405282}
   controllerCloseText: {fileID: 0}
   controllerIcon: {fileID: 0}
+--- !u!114 &37061013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37061008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b18b15bde8482d04fb073db52f15f997, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinishMenu
+  clickSound: {fileID: 8300000, guid: 5bda20f1ed4e4d642801b988fe7a7638, type: 3}
+  hoverSound: {fileID: 8300000, guid: 5acc2576d94469f41916e9e0aa479809, type: 3}
 --- !u!1 &44006701
 GameObject:
   m_ObjectHideFlags: 0
@@ -839,7 +854,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 127476254}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 37061013}
+        m_TargetAssemblyTypeName: FinishMenu, Assembly-CSharp
+        m_MethodName: OnMainMenuClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &127476254
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14025,6 +14052,7 @@ GameObject:
   - component: {fileID: 1440920429}
   - component: {fileID: 1440920428}
   - component: {fileID: 1440920427}
+  - component: {fileID: 1440920430}
   m_Layer: 5
   m_Name: Next Button
   m_TagString: Untagged
@@ -14095,7 +14123,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1440920428}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 37061013}
+        m_TargetAssemblyTypeName: FinishMenu, Assembly-CSharp
+        m_MethodName: OnNextPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1440920428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14134,6 +14174,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1440920425}
   m_CullTransparentMesh: 1
+--- !u!114 &1440920430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440920425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventTrigger
+  m_Delegates:
+  - eventID: 0
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 37061013}
+          m_TargetAssemblyTypeName: FinishMenu, Assembly-CSharp
+          m_MethodName: OnNextPressed
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1479220324
 GameObject:
   m_ObjectHideFlags: 0

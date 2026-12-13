@@ -37,8 +37,6 @@ public class Door : MonoBehaviour
             {
                 animator.SetBool("isPlayerNear", isPlayerNear);
 
-                OnLevelCompleted.Invoke(true);
-
                 AudioSource.PlayClipAtPoint(levelCompleteSound, Camera.main.transform.position);
                 isDoorOpen = true;
             }
@@ -47,7 +45,8 @@ public class Door : MonoBehaviour
 
     public void OnDoorOpenCompletely()
     {
-
+        OnLevelCompleted.Invoke(false);
+        
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
