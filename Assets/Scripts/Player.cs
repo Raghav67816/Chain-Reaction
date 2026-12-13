@@ -409,7 +409,7 @@ public class Player : MonoBehaviour
 
     void OnLevelComplete(bool dummy)
     {
-        Debug.LogError("LEVEL FINISHED");
+        playerControls.Keyboard.Disable();
     }
 
     void OnReplay(int dummyData)

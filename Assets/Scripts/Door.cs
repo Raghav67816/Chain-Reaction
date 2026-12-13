@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Door : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class Door : MonoBehaviour
 
     public LayerMask playerLayer;
     public AudioClip levelCompleteSound;
+
+    public GameObject finishMenu;
 
     // events
     public static event Action<bool> OnLevelCompleted;
@@ -35,11 +38,20 @@ public class Door : MonoBehaviour
                 animator.SetBool("isPlayerNear", isPlayerNear);
 
                 OnLevelCompleted.Invoke(true);
-                
+
                 AudioSource.PlayClipAtPoint(levelCompleteSound, Camera.main.transform.position);
                 isDoorOpen = true;
             }
         }
+    }
+
+    public void OnDoorOpenCompletely()
+    {
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
+        finishMenu.SetActive(true);
     }
 
     void OnRequestReply(bool canOpen)

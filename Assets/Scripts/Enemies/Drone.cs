@@ -184,7 +184,7 @@ public class Drone : MonoBehaviour
             Vector2 direction = (GetNewPatrolPos() - droneBody.position).normalized;
             droneBody.linearVelocity = Vector2.MoveTowards(
                 droneBody.linearVelocity,
-                direction * 8f,
+                direction * 12f,
                 12f * Time.fixedDeltaTime
             );
         }
@@ -228,10 +228,10 @@ public class Drone : MonoBehaviour
         {
             int r = Random.Range(0, waterSplashSounds.Length);
             AudioSource.PlayClipAtPoint(waterSplashSounds[r], Camera.main.transform.position);
+            AudioSource.PlayClipAtPoint(waterSplashSounds[0], Camera.main.transform.position);
         }
 
-        AudioSource.PlayClipAtPoint(waterSplashSounds[0], Camera.main.transform.position);
-        Destroy(hitObject);
+        Destroy(hitObject, 1f);
     }
 
 
