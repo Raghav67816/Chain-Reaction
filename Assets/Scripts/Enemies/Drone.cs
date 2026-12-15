@@ -212,7 +212,11 @@ public class Drone : MonoBehaviour
 
     void TakeDamage(GameObject obj, GameObject hitObject, float damage)
     {
-        health -= damage;
+
+        if(obj == gameObject)
+        {
+            health -= damage;
+        }
 
         if (health <= 0f)
         {

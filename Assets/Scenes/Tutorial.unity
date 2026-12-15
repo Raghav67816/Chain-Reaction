@@ -4579,6 +4579,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8653237038554403571, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: dropBag
+      value: 
+      objectReference: {fileID: 2051783115}
+    - target: {fileID: 8653237038554403571, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: areaOffset.x
       value: 10
       objectReference: {fileID: 0}
@@ -16527,6 +16531,10 @@ PrefabInstance:
       propertyPath: health
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8653237038554403571, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
+      propertyPath: dropBag
+      value: 
+      objectReference: {fileID: 2051783115}
     - target: {fileID: 8653237038554403571, guid: 47ba03130a1f5a24bb001cf2a58fd5e3, type: 3}
       propertyPath: bulletPrefab
       value: 
