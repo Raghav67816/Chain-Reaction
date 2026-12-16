@@ -10995,7 +10995,7 @@ MonoBehaviour:
     m_Bits: 128
   levelCompleteSound: {fileID: 8300000, guid: 8418f8adbb273c3498f8e7cbcece3cbd, type: 3}
   finishMenu: {fileID: 37061008}
-  styledCursor: {fileID: 0}
+  styledCursor: {fileID: 2800000, guid: d2f80cce4c7471e48aaf31dee55db6ea, type: 3}
 --- !u!1 &1411162286
 GameObject:
   m_ObjectHideFlags: 0
