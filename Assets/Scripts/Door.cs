@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class Door : MonoBehaviour
 {
     [Header("Settings")]
-    [Range(1f, 5f)] public float detectionRadius = 2f;
+    [Range(1f, 5f)] public float detectionRadius = 1.5f;
 
     public LayerMask playerLayer;
     public AudioClip levelCompleteSound;
@@ -13,6 +13,8 @@ public class Door : MonoBehaviour
     public GameObject finishMenu;
 
     // events
+    [Header("Mouse Style")]
+    public Texture2D styledCursor;
     public static event Action<bool> OnLevelCompleted;
     public static event Action<bool> RequestLevelStatus; // only to be subsribed by level manager
 
@@ -20,6 +22,7 @@ public class Door : MonoBehaviour
     private bool isDoorOpen = false;
     private bool canOpenDoor = false;
     private Animator animator;
+
 
     void Start()
     {
@@ -51,6 +54,9 @@ public class Door : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
 
         finishMenu.SetActive(true);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.SetCursor(styledCursor, transform.position, CursorMode.Auto);
     }
 
     void OnRequestReply(bool canOpen)
