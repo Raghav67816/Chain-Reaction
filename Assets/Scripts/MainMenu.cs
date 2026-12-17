@@ -30,6 +30,7 @@ public class MainMenu : MonoBehaviour
     [Header("Panels")]
     public GameObject controlsMenu;
     public GameObject fadePanel;
+    public GameObject levelSelectionCanvas;
 
     private Vector2 newDronePos;
     private HoverAnimation hoverAnimation;
@@ -90,12 +91,18 @@ public class MainMenu : MonoBehaviour
         // fadePanel.SetActive(true);
         playBtn.enabled = false;
         audioSource.PlayOneShot(clickSound);
-        
-        // sceneTransition.FadeIn();
 
-        StartCoroutine(PlayMessage());
+        HideChildren();
 
-        SceneManager.LoadSceneAsync(1);
+        levelSelectionCanvas.SetActive(true);
+    }
+
+    void HideChildren()
+    {
+        foreach(Transform child in transform)
+        {
+            child.gameObject.SetActive(false);
+        }
     }
 
     public void OnControlsClicked()
