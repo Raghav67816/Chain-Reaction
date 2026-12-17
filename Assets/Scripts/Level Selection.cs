@@ -8,6 +8,7 @@ public class LevelSelection : MonoBehaviour
     
     public void OnLeftPressed()
     {
+        Debug.Log($"On left pressed: {activeSelection}");
         if(activeSelection > 0)
         {
             levelCards[activeSelection].SetAsActive(false);
@@ -18,10 +19,10 @@ public class LevelSelection : MonoBehaviour
 
         Debug.Log(levelCards[activeSelection].name);
     }
-    
+
     public void OnRightPressed()
     {
-        
+        Debug.Log("Right was pressed");
         if(activeSelection < levelCards.Length || activeSelection == 0)
         {
             levelCards[activeSelection].SetAsActive(false);
