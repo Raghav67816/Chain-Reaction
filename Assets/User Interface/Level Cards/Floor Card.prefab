@@ -500,6 +500,7 @@ GameObject:
   - component: {fileID: 1415670775861138433}
   - component: {fileID: 210786048678668663}
   - component: {fileID: 6578696877960746048}
+  - component: {fileID: 2131874169660875360}
   m_Layer: 5
   m_Name: Floor Card
   m_TagString: Untagged
@@ -587,6 +588,20 @@ MonoBehaviour:
   levelDesc: {fileID: 45131477461404659}
   floorId: {fileID: 7901463655276003414}
   floorName: {fileID: 8600582653174833487}
+  activeColor: {r: 0, g: 0, b: 0, a: 0}
+  unselectedAlpha: 0.9
+--- !u!225 &2131874169660875360
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4948951136193370517}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &7482045967361021833
 GameObject:
   m_ObjectHideFlags: 0

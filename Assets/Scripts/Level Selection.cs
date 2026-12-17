@@ -3,16 +3,33 @@ using UnityEngine;
 public class LevelSelection : MonoBehaviour
 {
     public LevelCard[] levelCards;
-    private int activeSelection = 0;
+    public int activeSelection = 0;
 
     
     public void OnLeftPressed()
     {
         if(activeSelection > 0)
         {
+            levelCards[activeSelection].SetAsActive(false);
+
             activeSelection--;
-            // levelCards[activeSelection]
+            levelCards[activeSelection].SetAsActive(true);
         }
+
+        Debug.Log(levelCards[activeSelection].name);
     }
-    public void OnRightPressed(){}
+    
+    public void OnRightPressed()
+    {
+        
+        if(activeSelection < levelCards.Length || activeSelection == 0)
+        {
+            levelCards[activeSelection].SetAsActive(false);
+
+            activeSelection++;
+            levelCards[activeSelection].SetAsActive(true);
+        }
+
+        Debug.Log(levelCards[activeSelection].name);
+    }
 }

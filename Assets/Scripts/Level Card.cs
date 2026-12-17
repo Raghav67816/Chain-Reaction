@@ -14,7 +14,11 @@ public class LevelCard : MonoBehaviour
     public TextMeshProUGUI floorId;
     public TextMeshProUGUI floorName;
 
+    public Color activeColor;
+    public float unselectedAlpha = .9f;
+
     private bool isSelected = false;
+    private CanvasGroup canvasGroup;
 
     void Start()
     {
@@ -23,13 +27,20 @@ public class LevelCard : MonoBehaviour
 
         floorId.text = floorID;
         floorName.text = levelName;
+
+        canvasGroup = GetComponent<CanvasGroup>();
     }
 
-    void SetAsActive(bool active)
+    public void SetAsActive(bool active)
     {
         if (active)
         {
-            
+            canvasGroup.alpha = 1;
+        }
+
+        else
+        {
+            canvasGroup.alpha = unselectedAlpha;
         }
     }
 }
