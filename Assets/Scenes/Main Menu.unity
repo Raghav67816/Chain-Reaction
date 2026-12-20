@@ -6143,7 +6143,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1724279539}
         m_TargetAssemblyTypeName: LevelSelection, Assembly-CSharp
-        m_MethodName: OnRightPressed
+        m_MethodName: NextLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6292,7 +6292,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1724279539}
         m_TargetAssemblyTypeName: LevelSelection, Assembly-CSharp
-        m_MethodName: OnRightPressed
+        m_MethodName: PrevLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -8981,7 +8981,9 @@ MonoBehaviour:
   - {fileID: 995730561}
   - {fileID: 1275593375}
   - {fileID: 300672894}
+  cardTrack: {fileID: 1598464406}
   activeSelection: 0
+  slideSpeed: 0.1
 --- !u!1 &1766591587
 GameObject:
   m_ObjectHideFlags: 0

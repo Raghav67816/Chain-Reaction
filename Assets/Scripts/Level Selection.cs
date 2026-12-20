@@ -3,34 +3,33 @@ using UnityEngine;
 public class LevelSelection : MonoBehaviour
 {
     public LevelCard[] levelCards;
+    public RectTransform cardTrack;
     public int activeSelection = 0;
+    [Range(.1f, 1f)] public float slideSpeed = 1f;
 
-    
-    public void OnLeftPressed()
+    void Start()
     {
-        Debug.Log($"On left pressed: {activeSelection}");
-        if(activeSelection > 0)
-        {
-            levelCards[activeSelection].SetAsActive(false);
-
-            activeSelection--;
-            levelCards[activeSelection].SetAsActive(true);
-        }
-
-        Debug.Log(levelCards[activeSelection].name);
+        Canvas.ForceUpdateCanvases();
+        cardTrack.anchoredPosition = new Vector2(-levelCards[0].transform.localPosition.x, 0f);
     }
 
-    public void OnRightPressed()
+    void Update()
     {
-        Debug.Log("Right was pressed");
-        if(activeSelection < levelCards.Length || activeSelection == 0)
-        {
-            levelCards[activeSelection].SetAsActive(false);
+        float targetX = -levelCards[activeSelection].transform.localPosition.x;
+        cardTrack.anchoredPosition = Vector2.Lerp(
+            cardTrack.anchoredPosition,
+            new Vector2(targetX, 0f),
+            slideSpeed
+        );
+    }
 
-            activeSelection++;
-            levelCards[activeSelection].SetAsActive(true);
-        }
+    public void NextLevel()
+    {
+        if(activeSelection < levelCards.Length - 1) activeSelection++;
+    }
 
-        Debug.Log(levelCards[activeSelection].name);
+    public void PrevLevel()
+    {
+        if(activeSelection > 0) activeSelection--;
     }
 }
