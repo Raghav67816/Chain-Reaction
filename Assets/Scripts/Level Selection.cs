@@ -21,6 +21,8 @@ public class LevelSelection : MonoBehaviour
             new Vector2(targetX, 0f),
             slideSpeed
         );
+
+        UpdateCardState();
     }
 
     public void NextLevel()
@@ -31,5 +33,29 @@ public class LevelSelection : MonoBehaviour
     public void PrevLevel()
     {
         if(activeSelection > 0) activeSelection--;
+    }
+
+    public void UpdateCardState()
+    {
+        for(int i=0; i < levelCards.Length; i++)
+        {
+            if(i == activeSelection)
+            {
+                levelCards[activeSelection].transform.localScale = Vector3.Lerp(
+                    levelCards[activeSelection].transform.localScale,
+                    Vector3.one,
+                    0.2f
+                );
+            }
+
+            else
+            {
+                levelCards[activeSelection].transform.localScale = Vector3.Lerp(
+                    levelCards[activeSelection].transform.localScale,
+                    Vector3.one * 0.9f,
+                    0.2f
+                );
+            }
+        }
     }
 }

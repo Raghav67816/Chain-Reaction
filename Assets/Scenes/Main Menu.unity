@@ -8868,6 +8868,7 @@ GameObject:
   - component: {fileID: 1724279536}
   - component: {fileID: 1724279535}
   - component: {fileID: 1724279539}
+  - component: {fileID: 1724279540}
   m_Layer: 5
   m_Name: Levels
   m_TagString: Untagged
@@ -8984,6 +8985,18 @@ MonoBehaviour:
   cardTrack: {fileID: 1598464406}
   activeSelection: 0
   slideSpeed: 0.1
+--- !u!114 &1724279540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724279534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f72d1a2bafec1c4399c1d97429092d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelSelectionSave
 --- !u!1 &1766591587
 GameObject:
   m_ObjectHideFlags: 0

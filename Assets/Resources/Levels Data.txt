@@ -1,0 +1,25 @@
+{
+    "levels": [
+        {
+            "levelName": "Forest Temple",
+            "levelID": 1,
+            "isUnlocked": true,
+            "difficulty": "Easy",
+            "points": 1250
+        },
+        {
+            "levelName": "Crystal Caverns",
+            "levelID": 2,
+            "isUnlocked": true,
+            "difficulty": "Normal",
+            "points": 840
+        },
+        {
+            "levelName": "Shadow Fortress",
+            "levelID": 3,
+            "isUnlocked": false,
+            "difficulty": "Hard",
+            "points": 0
+        }
+    ]
+}
