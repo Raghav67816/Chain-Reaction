@@ -7,8 +7,14 @@ public class LevelSelection : MonoBehaviour
     public int activeSelection = 0;
     [Range(.1f, 1f)] public float slideSpeed = 1f;
 
+    private LevelSelectionSave levelDataManager;
+
     void Start()
     {
+        levelDataManager = GetComponent<LevelSelectionSave>();
+
+        Debug.Log($"Data: {levelDataManager.LoadLevel()}");
+
         Canvas.ForceUpdateCanvases();
         cardTrack.anchoredPosition = new Vector2(-levelCards[0].transform.localPosition.x, 0f);
     }

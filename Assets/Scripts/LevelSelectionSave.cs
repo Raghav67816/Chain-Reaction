@@ -11,12 +11,12 @@ public class LevelData
     public string floorId;
     public string levelTitle;
     public string levelDesc;   
-    public string fileName = "Level Data.json";
 }
 
 public class LevelSelectionSave : MonoBehaviour
 {
-    private string savePath => Path.Combine(Application.persistentDataPath, "progress.json");
+    public string fileName = "Level Data.json";
+    private string savePath => Path.Combine(Application.persistentDataPath, fileName);
 
     public void SaveLevel(LevelData data)
     {
