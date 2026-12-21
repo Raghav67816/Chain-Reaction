@@ -1,11 +1,15 @@
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class LevelSelection : MonoBehaviour
 {
-    public LevelCard[] levelCards;
+    public List<LevelCard> levelCards;
     public RectTransform cardTrack;
     public int activeSelection = 0;
     [Range(.1f, 1f)] public float slideSpeed = 1f;
+    public GameObject floorCardUi;
 
     private LevelSelectionSave levelDataManager;
 
@@ -13,39 +17,71 @@ public class LevelSelection : MonoBehaviour
     {
         levelDataManager = GetComponent<LevelSelectionSave>();
 
-        Debug.Log($"Data: {levelDataManager.LoadLevel()}");
-
         Canvas.ForceUpdateCanvases();
-        cardTrack.anchoredPosition = new Vector2(-levelCards[0].transform.localPosition.x, 0f);
+
+        if(levelCards.Count > 0)
+        {
+            cardTrack.anchoredPosition = new Vector2(-levelCards[0].transform.localPosition.x, 0f);
+        }
+
+        AddLevelCards();
+    }
+
+    void AddLevelCards()
+    {
+        LevelEntry levels = levelDataManager.LoadLevel();
+        if (levels.levels.Count == 0)
+        {
+            Debug.LogError("No levels found.");
+            return;
+        }
+
+        for (int i = 0; i < levels.levels.Count; i++)
+        {
+            GameObject card = Instantiate(floorCardUi, cardTrack, false);
+            LevelCard lCard = card.GetComponent<LevelCard>();
+
+            LevelData levelData = levels.levels[i];
+
+            lCard.levelTitle.text = levelData.levelTitle;
+            lCard.floorName.text = levelData.floorName;
+            lCard.floorId.text = levelData.floorId;
+            lCard.levelDesc.text = levelData.levelDesc;
+
+            levelCards.Add(lCard);
+        }
     }
 
     void Update()
     {
-        float targetX = -levelCards[activeSelection].transform.localPosition.x;
-        cardTrack.anchoredPosition = Vector2.Lerp(
-            cardTrack.anchoredPosition,
-            new Vector2(targetX, 0f),
-            slideSpeed
-        );
+        if (levelCards.Count > 0)
+        {
+            float targetX = -levelCards[activeSelection].transform.localPosition.x;
+            cardTrack.anchoredPosition = Vector2.Lerp(
+                cardTrack.anchoredPosition,
+                new Vector2(targetX, 0f),
+                slideSpeed
+            );
+        }
 
         UpdateCardState();
     }
 
     public void NextLevel()
     {
-        if(activeSelection < levelCards.Length - 1) activeSelection++;
+        if (activeSelection < levelCards.Count - 1) activeSelection++;
     }
 
     public void PrevLevel()
     {
-        if(activeSelection > 0) activeSelection--;
+        if (activeSelection > 0) activeSelection--;
     }
 
     public void UpdateCardState()
     {
-        for(int i=0; i < levelCards.Length; i++)
+        for (int i = 0; i < levelCards.Count; i++)
         {
-            if(i == activeSelection)
+            if (i == activeSelection)
             {
                 levelCards[activeSelection].transform.localScale = Vector3.Lerp(
                     levelCards[activeSelection].transform.localScale,

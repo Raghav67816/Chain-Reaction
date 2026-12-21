@@ -5,6 +5,18 @@
             "floorId": "001",
             "levelTitle": "Tutorial",
             "levelDesc": "Your First Day At Work"
+        },
+        {
+            "levelName": "Level 1",
+            "floorId": "002",
+            "levelTitle": "DCX01",
+            "levelDesc": "Something is cooking"
+        },
+        {
+            "levelName": "Level 2",
+            "floorId": "002",
+            "levelTitle": "DCX091",
+            "levelDesc": "The thing is cooked"
         }
     ]
 }

@@ -25,12 +25,6 @@ public class LevelCard : MonoBehaviour
 
     void Start()
     {
-        levelTitle.text = title;
-        levelDesc.text = floorDesc;
-
-        floorId.text = floorID;
-        floorName.text = levelName;
-
         canvasGroup = GetComponent<CanvasGroup>();
     }
 

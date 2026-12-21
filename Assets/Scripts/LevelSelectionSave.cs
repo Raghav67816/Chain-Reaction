@@ -15,30 +15,25 @@ public class LevelData
 
 public class LevelSelectionSave : MonoBehaviour
 {
-    public string fileName = "Level Data.json";
-    private string savePath => Path.Combine(Application.persistentDataPath, fileName);
+    public string fileName = "Level Data";
 
     public void SaveLevel(LevelData data)
     {
         string json = JsonUtility.ToJson(data, true);
-        File.WriteAllText(savePath, json);
+        // File.WriteAllText(savePath, json);
     }
 
-    public LevelData LoadLevel()
+    public LevelEntry LoadLevel()
     {
-        if (!File.Exists(savePath))
-        {
-            return new LevelData();
-        }
-
-        string json = File.ReadAllText(savePath);
-        LevelData data = JsonUtility.FromJson<LevelData>(json);
+        TextAsset jsonText = Resources.Load<TextAsset>(fileName);
+        if(!jsonText) Debug.LogError("No such file");
+        LevelEntry data = JsonUtility.FromJson<LevelEntry>(jsonText.text);
         return data;
     }
 }
 
 [Serializable]
-public class SaveFile
+public class LevelEntry
 {
     public List<LevelData> levels = new List<LevelData>();
 }
