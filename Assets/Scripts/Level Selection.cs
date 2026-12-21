@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelSelection : MonoBehaviour
 {
@@ -47,6 +48,7 @@ public class LevelSelection : MonoBehaviour
             lCard.floorName.text = levelData.floorName;
             lCard.floorId.text = levelData.floorId;
             lCard.levelDesc.text = levelData.levelDesc;
+            lCard.sceneName = levelData.sceneName;
 
             levelCards.Add(lCard);
         }
@@ -75,6 +77,14 @@ public class LevelSelection : MonoBehaviour
     public void PrevLevel()
     {
         if (activeSelection > 0) activeSelection--;
+    }
+
+    public void OnGoClicked()
+    {
+        if (levelCards[activeSelection].sceneName != "")
+        {
+            SceneManager.LoadScene(levelCards[activeSelection].sceneName);
+        }
     }
 
     public void UpdateCardState()

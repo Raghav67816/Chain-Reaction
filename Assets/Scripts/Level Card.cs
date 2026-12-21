@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class LevelCard : MonoBehaviour
 {
@@ -8,6 +7,8 @@ public class LevelCard : MonoBehaviour
     public string floorID = "Floor 001";
     public string title = "Unpaid Training";
     public string floorDesc = "";
+
+    public string sceneName = "";
 
     [Header("UI Components")]
     public TextMeshProUGUI levelTitle;
@@ -33,15 +34,11 @@ public class LevelCard : MonoBehaviour
         if (active)
         {
             canvasGroup.alpha = 1;
-            // Image background = canvasGroup.GetComponent<Image>();
-            // background.color = activeColor;
         }
 
         else
         {
             canvasGroup.alpha = unselectedAlpha;
-            // Image background = canvasGroup.GetComponent<Image>();
-            // background.color = inactiveColor;
         }
     }
 }

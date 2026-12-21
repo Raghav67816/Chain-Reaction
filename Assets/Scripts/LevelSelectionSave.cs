@@ -10,7 +10,8 @@ public class LevelData
     public string floorName;
     public string floorId;
     public string levelTitle;
-    public string levelDesc;   
+    public string levelDesc;
+    public string sceneName;
 }
 
 public class LevelSelectionSave : MonoBehaviour

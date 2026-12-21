@@ -4,19 +4,22 @@
             "levelName": "Unpaid Training",
             "floorId": "001",
             "levelTitle": "Tutorial",
-            "levelDesc": "Your First Day At Work"
+            "levelDesc": "Your First Day At Work",
+            "sceneName": "Tutorial"
         },
         {
             "levelName": "Level 1",
             "floorId": "002",
             "levelTitle": "DCX01",
-            "levelDesc": "Something is cooking"
+            "levelDesc": "Something is cooking",
+            "sceneName": ""
         },
         {
             "levelName": "Level 2",
             "floorId": "002",
             "levelTitle": "DCX091",
-            "levelDesc": "The thing is cooked"
+            "levelDesc": "The thing is cooked",
+            "sceneName": "Tutorial"
         }
     ]
 }
