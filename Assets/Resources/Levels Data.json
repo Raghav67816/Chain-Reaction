@@ -12,14 +12,7 @@
             "floorId": "002",
             "levelTitle": "DCX01",
             "levelDesc": "Something is cooking",
-            "sceneName": ""
-        },
-        {
-            "levelName": "Level 2",
-            "floorId": "002",
-            "levelTitle": "DCX091",
-            "levelDesc": "The thing is cooked",
-            "sceneName": "Tutorial"
+            "sceneName": "Level 1"
         }
     ]
 }
