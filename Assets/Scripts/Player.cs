@@ -83,6 +83,8 @@ public class Player : MonoBehaviour
         InventoryManager.OnItemExhausted += OnItemExhausted;
 
         GameOverFunctions.OnRestartPressed += OnReplay;
+
+        NuclearWaste.OnPlayerEnterNuclearWaste += OnPlayerEnterNuclearWaste;
     }
 
     void Start()
@@ -424,6 +426,11 @@ public class Player : MonoBehaviour
     void OnGameOver(bool dummy)
     {
         gameObject.SetActive(false);
+    }
+
+    void OnPlayerEnterNuclearWaste(bool data)
+    {
+        TakeDamage(100);
     }
 
     void OnDisable()
