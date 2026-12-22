@@ -357,7 +357,6 @@ public class Player : MonoBehaviour
                 {
                     tag = activeItemTag
                 };
-                Debug.Log($"We got a tag: {projectile.tag}");
                 projectile.transform.position = holdPoint.transform.position;
 
                 Projectile proj = projectile.AddComponent<Projectile>();

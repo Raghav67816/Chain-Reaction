@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class Magnet : PowerItem
 {
-    public override void OnItemUsed(GameObject user)
+    public override void OnItemUsed(GameObject item)
     {
-        Debug.Log($"{itemName} was used");
+        Debug.LogError("using a magnet");
     }
 }
