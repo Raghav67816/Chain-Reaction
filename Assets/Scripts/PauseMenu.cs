@@ -45,33 +45,29 @@ public class PauseMenu : MonoBehaviour
 
     void TogglePauseMenu()
     {
-        Debug.Log("pause menu was toggled");
         Scene currentScene = SceneManager.GetActiveScene();
-        if (currentScene.buildIndex == 1)
+        isPauseMenuOpen = !isPauseMenuOpen;
+
+        pauseCanvas.SetActive(isPauseMenuOpen);
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Cursor.SetCursor(cursorTexture, Vector2.zero, CursorMode.Auto);
+
+        if (isPauseMenuOpen)
         {
-            isPauseMenuOpen = !isPauseMenuOpen;
+            mainSource.Stop();
+            playerStats.SetActive(false);
+            Time.timeScale = 0f;
+        }
 
-            pauseCanvas.SetActive(isPauseMenuOpen);
+        else
+        {
+            mainSource.Play();
 
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            Cursor.SetCursor(cursorTexture, Vector2.zero, CursorMode.Auto);
-
-            if (isPauseMenuOpen)
-            {
-                mainSource.Stop();
-                playerStats.SetActive(false);
-                Time.timeScale = 0f;
-            }
-
-            else
-            {
-                mainSource.Play();
-
-                Cursor.lockState = CursorLockMode.Locked;
-                playerStats.SetActive(true);
-                Time.timeScale = 1f;
-            }
+            Cursor.lockState = CursorLockMode.Locked;
+            playerStats.SetActive(true);
+            Time.timeScale = 1f;
         }
     }
 
