@@ -45,6 +45,7 @@ public class Projectile : MonoBehaviour
             {
                 PowerItemPickup item = gameObject.AddComponent<PowerItemPickup>();
                 item.powerItem = gameObject.GetComponent<Magnet>();
+                Debug.Log($"Assigned: {item.name}");
             }
         }
     }
@@ -52,6 +53,16 @@ public class Projectile : MonoBehaviour
     public void Launch(Vector2 direction)
     {
         projectileBody.linearVelocity = direction.normalized * 10f;
+
+        if(GetComponent<PowerItemPickup>() != null)
+        {
+            Debug.Log("The item has the pickup point");
+        }
+
+        else
+        {
+            Debug.Log("The item is not a power item");
+        }
 
         Destroy(gameObject, 10f);
     }
