@@ -40,12 +40,19 @@ public class Projectile : MonoBehaviour
             CircleCollider2D outerCollider = gameObject.AddComponent<CircleCollider2D>();
             outerCollider.radius = collider.radius * 1.2f;
             outerCollider.isTrigger = false;
+
+            if (string.Equals(gameObject.name, "Magnet"))
+            {
+                PowerItemPickup item = gameObject.AddComponent<PowerItemPickup>();
+                item.powerItem = gameObject.GetComponent<Magnet>();
+            }
         }
     }
 
     public void Launch(Vector2 direction)
     {
         projectileBody.linearVelocity = direction.normalized * 10f;
+
         Destroy(gameObject, 10f);
     }
 
