@@ -28,5 +28,8 @@ public class NuclearWasteGlow : MonoBehaviour
                 wave
             );
         }
+
+        float offsetY = Mathf.Sin(Time.time * pulseSpeed * 1.3f) * 0.06f;
+        transform.localPosition = startPos + new Vector3(0f, offsetY, 0f);
     }
 }
