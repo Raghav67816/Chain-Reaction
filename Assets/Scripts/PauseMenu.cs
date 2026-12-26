@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class PauseMenu : MonoBehaviour
     public TextMeshProUGUI resumeText;
     public TextMeshProUGUI settingsText;
     public TextMeshProUGUI quitText;
+    public TextMeshProUGUI messageText;
 
     [Header("Input")]
     public InputAction pauseAction;
@@ -58,6 +60,7 @@ public class PauseMenu : MonoBehaviour
         {
             mainSource.Stop();
             playerStats.SetActive(false);
+            messageText.gameObject.SetActive(false);
             Time.timeScale = 0f;
         }
 
@@ -135,6 +138,21 @@ public class PauseMenu : MonoBehaviour
     public void OnQuitClicked()
     {
         SceneManager.LoadSceneAsync(0);
+    }
+
+    public void OnSettingsClicked()
+    {
+        if (!messageText.gameObject.activeInHierarchy)
+        {
+            StartCoroutine(ShowMessage());
+        }
+    }
+
+    IEnumerator ShowMessage()
+    {
+        messageText.gameObject.SetActive(true);
+        yield return new WaitForSeconds(5f);
+        messageText.gameObject.SetActive(false);
     }
 
     void OnEnable()

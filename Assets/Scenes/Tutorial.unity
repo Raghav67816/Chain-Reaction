@@ -11087,6 +11087,7 @@ MonoBehaviour:
   resumeText: {fileID: 339824644}
   settingsText: {fileID: 1143165834}
   quitText: {fileID: 2002489989}
+  messageText: {fileID: 3593775320144627046}
   pauseAction:
     m_Name: Pause
     m_Type: 1
@@ -19342,14 +19343,46 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pause Menu
       objectReference: {fileID: 0}
+    - target: {fileID: 4666801987849374478, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5604040980259224562, guid: 226977ad236cc01478786bd2998dc848, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1411162289}
     - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1411162289}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1411162289}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: OnSettingsClicked
+      objectReference: {fileID: 0}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: PauseMenu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7330386036571349770, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7959825979989387592, guid: 226977ad236cc01478786bd2998dc848, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -19447,6 +19480,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+--- !u!114 &3593775320144627046 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6795488387833390173, guid: 226977ad236cc01478786bd2998dc848, type: 3}
+  m_PrefabInstance: {fileID: 3593775320144627045}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &3868532069164186634
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19625,6 +19669,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Finished
       objectReference: {fileID: 0}
+    - target: {fileID: 479212629239511555, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2141382360218109557, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -19703,6 +19751,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2141382360218109557, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470741897394878216, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -800
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470741897394878216, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470741897394878216, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5470741897394878216, guid: 54936806a3c3ea7439269bb00462b46f, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
