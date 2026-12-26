@@ -16,7 +16,7 @@ public class LevelData
 
 public class LevelSelectionSave : MonoBehaviour
 {
-    public string fileName = "Level Data";
+    public string fileName = "Levels Data";
 
     public void SaveLevel(LevelData data)
     {
