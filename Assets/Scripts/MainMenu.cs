@@ -81,6 +81,11 @@ public class MainMenu : MonoBehaviour
         }
     }
 
+    public void OnSettingsClicked()
+    {
+        SceneManager.LoadScene("Under Construction");
+    }
+
     public void PlayHoverSound()
     {
         audioSource.PlayOneShot(hoverSound);
