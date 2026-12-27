@@ -62,6 +62,7 @@ public class Door : MonoBehaviour
     void OnRequestReply(bool canOpen)
     {
         canOpenDoor = canOpen;
+        Debug.Log($"Request reply: {canOpenDoor}");
     }
 
     void OnEnable()

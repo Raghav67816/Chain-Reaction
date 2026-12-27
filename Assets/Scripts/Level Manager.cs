@@ -48,5 +48,10 @@ public class LevelManager : MonoBehaviour
                 Debug.LogError("Unable to load scene.");
             }
         }
+
+        else
+        {
+            SceneManager.LoadScene("Under Construction");
+        }
     }
 }
