@@ -1415,7 +1415,7 @@ GameObject:
   - component: {fileID: 493690833}
   - component: {fileID: 493690832}
   m_Layer: 0
-  m_Name: Level Manager
+  m_Name: Level Selection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1433,7 +1433,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f72d1a2bafec1c4399c1d97429092d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelSelectionSave
-  fileName: Level Data
+  fileName: Levels Data
 --- !u!4 &493690833
 Transform:
   m_ObjectHideFlags: 0

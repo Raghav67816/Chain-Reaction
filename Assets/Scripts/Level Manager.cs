@@ -16,6 +16,8 @@ public class LevelManager : MonoBehaviour
             return;
         }
 
+        Debug.Log($"Level Data: {levelsData.levels.Count}");
+
         for(int i=0; i<levelsData.levels.Count; i++)
         {
             string activeScene = levelsData.levels[i].sceneName;
@@ -29,22 +31,22 @@ public class LevelManager : MonoBehaviour
 
     public void OnLoadNextLevel()
     {
-        if(activeLevelIndex + 1 <= levelsData.levels.Count)
+        if(activeLevelIndex + 1 < levelsData.levels.Count)
         {
-            activeLevelIndex += 1;
-            string nextScene = levelsData.levels[activeLevelIndex].sceneName;
+            int nextIndex = activeLevelIndex + 1;
+            string nextScene = levelsData.levels[nextIndex].sceneName;
 
-            Debug.Log($"Loading: {nextScene}");
-            
-            if(SceneManager.GetSceneByName(nextScene).IsValid())
+            if(SceneUtility.GetBuildIndexByScenePath(nextScene) != -1)
             {
+                activeLevelIndex = nextIndex;
+                Debug.Log($"Loading new scene: {nextScene}");
                 SceneManager.LoadScene(nextScene);
             }
-        }
 
-        else
-        {
-            Debug.LogError("Level Manager: Cannot find next level");
+            else
+            {
+                Debug.LogError("Unable to load scene.");
+            }
         }
     }
 }
