@@ -798,12 +798,14 @@ MonoBehaviour:
   floorID: Floor 01
   title: Unpaid Training
   floorDesc: Your First Day At The Office
+  hazard: 
   sceneName: 
   bgContainer: {fileID: 210786048678668663}
   levelTitle: {fileID: 919868744216183624}
   levelDesc: {fileID: 45131477461404659}
   floorId: {fileID: 7901463655276003414}
   floorName: {fileID: 8600582653174833487}
+  hazardLevel: {fileID: 3587939817686531809}
   activeColor: {r: 0, g: 0, b: 0, a: 0}
   unselectedAlpha: 0.9
 --- !u!225 &2131874169660875360
@@ -883,7 +885,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: LOW
+  m_text: MEDIUM
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
   m_sharedMaterial: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
@@ -1047,7 +1049,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
   m_Padding:
     m_Left: 0
-    m_Right: 350
+    m_Right: 300
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 3

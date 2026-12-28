@@ -12,6 +12,7 @@ public class LevelData
     public string levelDesc;
     public string sceneName;
     public bool isLocked;
+    public string hazardLevel;
 }
 
 public class LevelSelectionSave : MonoBehaviour

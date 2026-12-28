@@ -6,7 +6,8 @@
             "levelTitle": "Tutorial",
             "levelDesc": "Your First Day At Work",
             "sceneName": "Tutorial",
-            "isLocked": false
+            "isLocked": false,
+            "hazardLevel": "low"
         },
         {
             "levelName": "Level 1",
@@ -14,7 +15,8 @@
             "levelTitle": "DCX01",
             "levelDesc": "Something is cooking",
             "sceneName": "Level 1",
-            "isLocked": true
+            "isLocked": true,
+            "hazardLevel": "medium"
         }
     ]
 }

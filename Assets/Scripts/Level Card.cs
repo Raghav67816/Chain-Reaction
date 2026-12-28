@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,7 @@ public class LevelCard : MonoBehaviour
     public string floorID = "Floor 001";
     public string title = "Unpaid Training";
     public string floorDesc = "";
+    public string hazard = "";
 
     public string sceneName = "";
 
@@ -17,9 +19,11 @@ public class LevelCard : MonoBehaviour
     public TextMeshProUGUI levelDesc;
     public TextMeshProUGUI floorId;
     public TextMeshProUGUI floorName;
+    public TextMeshProUGUI hazardLevel;
 
     public Color activeColor;
-    private Color lockedColor;
+    public bool isLocked = true;
+    private Color lockedColor = Color.red;
     public float unselectedAlpha = .9f;
 
     private bool isSelected = false;
@@ -29,7 +33,6 @@ public class LevelCard : MonoBehaviour
     void Start()
     {
         canvasGroup = GetComponent<CanvasGroup>();
-        lockedColor = new Color(255f, 0f, 0f, 1f);
     }
 
     public void SetAsActive(bool active)
@@ -47,12 +50,34 @@ public class LevelCard : MonoBehaviour
 
     public void SetAsLocked(bool isLocked)
     {
-        Debug.Log($"LEVEL CARD: {isLocked}");
         bgContainer.color = isLocked ? lockedColor : bgContainer.color;
 
-        if(bgContainer.color == lockedColor)
+        if (isLocked)
         {
-            Debug.Log("$LEVEL CARD: WOrks");
+            bgContainer.color = lockedColor;
+            floorId.color = Color.white;
+            floorName.color = Color.white;
+        }
+    }
+
+    public void SetHazardValueColor(string hLevel)
+    {
+        switch (hLevel.ToLower())
+        {
+            case "low":
+                hazardLevel.color = Color.green;
+                break;
+
+            case "medium":
+                hazardLevel.color = Color.yellow;
+                break;
+
+            case "high":
+                hazardLevel.color = Color.red;
+                break;
+
+            default:
+                break;
         }
     }
 }

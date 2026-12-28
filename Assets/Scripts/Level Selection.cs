@@ -1,8 +1,7 @@
-using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class LevelSelection : MonoBehaviour
 {
@@ -11,6 +10,7 @@ public class LevelSelection : MonoBehaviour
     public int activeSelection = 0;
     [Range(.1f, 1f)] public float slideSpeed = 1f;
     public GameObject floorCardUi;
+    public Button goButton;
 
     private LevelSelectionSave levelDataManager;
 
@@ -49,9 +49,12 @@ public class LevelSelection : MonoBehaviour
             lCard.floorId.text = levelData.floorId;
             lCard.levelDesc.text = levelData.levelDesc;
             lCard.sceneName = levelData.sceneName;
+            lCard.hazardLevel.text = levelData.hazardLevel;
+            lCard.isLocked = levelData.isLocked;
 
             lCard.SetAsLocked(levelData.isLocked);
-
+            lCard.SetHazardValueColor(levelData.hazardLevel);
+            
             levelCards.Add(lCard);
         }
     }
@@ -74,11 +77,13 @@ public class LevelSelection : MonoBehaviour
     public void NextLevel()
     {
         if (activeSelection < levelCards.Count - 1) activeSelection++;
+        OnLevelCardChanged();
     }
 
     public void PrevLevel()
     {
         if (activeSelection > 0) activeSelection--;
+        OnLevelCardChanged();
     }
 
     public void OnGoClicked()
@@ -111,5 +116,10 @@ public class LevelSelection : MonoBehaviour
                 );
             }
         }
+    }
+
+    void OnLevelCardChanged()
+    {
+        goButton.interactable = !levelCards[activeSelection].isLocked;
     }
 }
