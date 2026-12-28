@@ -1,7 +1,6 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
+using System.Collections.Generic;
 
 [Serializable]
 public class LevelData
@@ -12,6 +11,7 @@ public class LevelData
     public string levelTitle;
     public string levelDesc;
     public string sceneName;
+    public bool isLocked;
 }
 
 public class LevelSelectionSave : MonoBehaviour

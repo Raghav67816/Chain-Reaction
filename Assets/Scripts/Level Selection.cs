@@ -50,6 +50,8 @@ public class LevelSelection : MonoBehaviour
             lCard.levelDesc.text = levelData.levelDesc;
             lCard.sceneName = levelData.sceneName;
 
+            lCard.SetAsLocked(levelData.isLocked);
+
             levelCards.Add(lCard);
         }
     }

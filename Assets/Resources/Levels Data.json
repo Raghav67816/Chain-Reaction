@@ -5,14 +5,16 @@
             "floorId": "001",
             "levelTitle": "Tutorial",
             "levelDesc": "Your First Day At Work",
-            "sceneName": "Tutorial"
+            "sceneName": "Tutorial",
+            "isLocked": false
         },
         {
             "levelName": "Level 1",
             "floorId": "002",
             "levelTitle": "DCX01",
             "levelDesc": "Something is cooking",
-            "sceneName": "Level 1"
+            "sceneName": "Level 1",
+            "isLocked": true
         }
     ]
 }
