@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using System.Collections.Generic;
+using System.IO;
 
 [Serializable]
 public class LevelData
@@ -21,8 +22,9 @@ public class LevelSelectionSave : MonoBehaviour
 
     public void SaveLevel(LevelData data)
     {
+        Debug.Log($"SAVE LEVEL: {data.sceneName} and {data.isLocked}");
         string json = JsonUtility.ToJson(data, true);
-        // File.WriteAllText(savePath, json);
+        File.WriteAllText(fileName, json);
     }
 
     public LevelEntry LoadLevel()

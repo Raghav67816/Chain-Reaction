@@ -542,8 +542,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: PAUSED
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
-  m_sharedMaterial: {fileID: 3928293663640841582, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+  m_sharedMaterial: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -679,8 +679,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: QUIT
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
-  m_sharedMaterial: {fileID: 3928293663640841582, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+  m_sharedMaterial: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -704,8 +704,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -898,8 +898,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
-  m_sharedMaterial: {fileID: 3928293663640841582, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+  m_sharedMaterial: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -923,8 +923,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1035,8 +1035,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SETTINGS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
-  m_sharedMaterial: {fileID: 3928293663640841582, guid: b3fd2e079900fb849b7e1faac16b9293, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+  m_sharedMaterial: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1060,8 +1060,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1328,7 +1328,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09019608, g: 0.12156863, b: 0.1882353, a: 0.72156864}
+  m_Color: {r: 0.09019608, g: 0.12156863, b: 0.1882353, a: 0.6313726}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

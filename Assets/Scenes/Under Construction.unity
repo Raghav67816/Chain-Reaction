@@ -400,8 +400,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90b15314ca08a6245bb350633f7683c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoToMenu
-  hoverSound: {fileID: 8300000, guid: 35cf7766e9e2aa542811e896fde57989, type: 3}
-  clickSound: {fileID: 8300000, guid: 5bda20f1ed4e4d642801b988fe7a7638, type: 3}
 --- !u!4 &1338496540
 Transform:
   m_ObjectHideFlags: 0
@@ -730,8 +728,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90b15314ca08a6245bb350633f7683c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoToMenu
-  hoverSound: {fileID: 8300000, guid: 35cf7766e9e2aa542811e896fde57989, type: 3}
-  clickSound: {fileID: 8300000, guid: 5bda20f1ed4e4d642801b988fe7a7638, type: 3}
 --- !u!114 &1762380453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -820,8 +816,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: THIS IS UNDER CONSTUCTION
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+  m_sharedMaterial: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

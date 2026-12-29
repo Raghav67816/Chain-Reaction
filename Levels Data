@@ -1,0 +1,10 @@
+{
+    "levelName": "Level 1",
+    "floorName": "",
+    "floorId": "002",
+    "levelTitle": "DCX01",
+    "levelDesc": "Something is cooking",
+    "sceneName": "Level 1",
+    "isLocked": false,
+    "hazardLevel": "medium"
+}

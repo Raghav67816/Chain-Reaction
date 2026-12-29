@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class Door : MonoBehaviour
 {
@@ -9,8 +10,8 @@ public class Door : MonoBehaviour
 
     public LayerMask playerLayer;
     public AudioClip levelCompleteSound;
-
     public GameObject finishMenu;
+    public LevelManager levelManager;
 
     // events
     [Header("Mouse Style")]
@@ -21,6 +22,7 @@ public class Door : MonoBehaviour
     private bool isPlayerNear = false;
     private bool isDoorOpen = false;
     private bool canOpenDoor = false;
+    private LevelEntry levelsData;
     private Animator animator;
 
 
@@ -57,6 +59,8 @@ public class Door : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.SetCursor(styledCursor, transform.position, CursorMode.Auto);
+
+        levelManager.UnlockNextLevel();
     }
 
     void OnRequestReply(bool canOpen)
