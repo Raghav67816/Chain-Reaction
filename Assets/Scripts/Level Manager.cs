@@ -76,7 +76,7 @@ public class LevelManager : MonoBehaviour
         if(nextIdx >= 0)
         {
             levelsData.levels[nextIdx].isLocked = false;
-            levelDataManager.SaveLevel(levelsData.levels[nextIdx]);
+            levelDataManager.SaveLevel(levelsData);
         }
     }
 }

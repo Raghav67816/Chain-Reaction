@@ -19,12 +19,13 @@ public class LevelData
 public class LevelSelectionSave : MonoBehaviour
 {
     public string fileName = "Levels Data";
+    private string savePath => Path.Combine(Application.persistentDataPath, fileName + ".json");
 
-    public void SaveLevel(LevelData data)
+    public void SaveLevel(LevelEntry data)
     {
-        Debug.Log($"SAVE LEVEL: {data.sceneName} and {data.isLocked}");
+        // Debug.Log($"SAVE LEVEL: {data.sceneName} and {data.isLocked}");
         string json = JsonUtility.ToJson(data, true);
-        File.WriteAllText(fileName, json);
+        File.WriteAllText(savePath, json);
     }
 
     public LevelEntry LoadLevel()

@@ -27,7 +27,7 @@ public class Tutorial : MonoBehaviour
         drones = FindObjectsByType<Drone>();
         projectiles = FindObjectsByType<Projectile>();
 
-        if(drones.Length > 0 || projectiles.Length > 0)
+        if(drones.Length > 0)
         {
             OnStatusReply.Invoke(false);
         }

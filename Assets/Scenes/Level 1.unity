@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &31621834 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6339783074374346229, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &55410464
 GameObject:
   m_ObjectHideFlags: 0
@@ -1093,17 +1104,17 @@ MonoBehaviour:
   itemPerSlot: 5
   activeItemEffect: {x: 3, y: 3}
   itemImages:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  nameHolder: {fileID: 0}
-  itemNameUi: {fileID: 0}
+  - {fileID: 31621834}
+  - {fileID: 599595421}
+  - {fileID: 1795073347}
+  - {fileID: 1665364501}
+  nameHolder: {fileID: 1258860137}
+  itemNameUi: {fileID: 858164531}
   itemCountTexts:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 506065129}
+  - {fileID: 1528177418}
+  - {fileID: 1678455888}
+  - {fileID: 1242524375}
   switchAction:
     m_Name: Switch
     m_Type: 2
@@ -1137,6 +1148,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &506065129 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6302936512628846214, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &514870635
 GameObject:
   m_ObjectHideFlags: 0
@@ -2732,6 +2754,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1480797417}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &599595421 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3899625517217083561, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &603037994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2992,6 +3025,11 @@ PrefabInstance:
 --- !u!224 &603037995 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 761318799906516163, guid: 52201d576cfb01144986f54cb0ca57bb, type: 3}
+  m_PrefabInstance: {fileID: 603037994}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &603037996 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4278676241281359984, guid: 52201d576cfb01144986f54cb0ca57bb, type: 3}
   m_PrefabInstance: {fileID: 603037994}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &614944567
@@ -3354,7 +3392,7 @@ Transform:
   m_GameObject: {fileID: 761920920}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.18663073, y: 0.47318, z: -10}
+  m_LocalPosition: {x: 0.4012003, y: 0.47459996, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3441,6 +3479,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &858164531 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2620300583469363534, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &977549868
 GameObject:
   m_ObjectHideFlags: 0
@@ -9102,7 +9151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameOver
   boundary: {fileID: 1174771343}
   gameOverCanvas: {fileID: 1594986467}
-  playerStatsPanel: {fileID: 0}
+  playerStatsPanel: {fileID: 603037996}
   styledCursor: {fileID: 2800000, guid: d2f80cce4c7471e48aaf31dee55db6ea, type: 3}
   gameOverSound: {fileID: 8300000, guid: 2b9ebadb79ef993499a10c5de6f8b727, type: 3}
 --- !u!4 &1174771345
@@ -9307,6 +9356,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1223385123}
   m_CullTransparentMesh: 1
+--- !u!114 &1242524375 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1134452638565465073, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1247871830
 GameObject:
   m_ObjectHideFlags: 0
@@ -9439,6 +9499,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1247871830}
   m_CullTransparentMesh: 1
+--- !u!1 &1258860137 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6548573224375207132, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1307986266
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10422,6 +10487,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1528177418 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 137718438764766984, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1558054944
 GameObject:
   m_ObjectHideFlags: 0
@@ -10613,6 +10689,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1665364501 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1473261084807063242, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1678455888 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4537095312828593147, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1702556841
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10888,6 +10986,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1740936248}
   m_CullTransparentMesh: 1
+--- !u!114 &1795073347 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4839517593032801259, guid: 65b4d402f4376b14b99bde5507f6b85f, type: 3}
+  m_PrefabInstance: {fileID: 1307986266}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1831646822
 GameObject:
   m_ObjectHideFlags: 0
@@ -10979,7 +11088,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseCanvas: {fileID: 2003999547}
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 603037996}
   resumeBtn: {fileID: 2003999545}
   settingsBtn: {fileID: 2003999544}
   quitBtn: {fileID: 2003999546}
