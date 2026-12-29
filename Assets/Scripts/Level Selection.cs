@@ -94,6 +94,11 @@ public class LevelSelection : MonoBehaviour
         }
     }
 
+    public void OnBackClicked()
+    {
+        gameObject.SetActive(false);
+    }
+
     public void UpdateCardState()
     {
         for (int i = 0; i < levelCards.Count; i++)
