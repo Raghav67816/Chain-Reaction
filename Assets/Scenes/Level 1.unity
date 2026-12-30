@@ -11194,6 +11194,50 @@ PrefabInstance:
       propertyPath: m_Name
       value: Game Over
       objectReference: {fileID: 0}
+    - target: {fileID: 129172423780296174, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 447318713882776780, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontSize
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 447318713882776780, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 447318713882776780, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 447318713882776780, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 447318713882776780, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175332689245337399, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontSize
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175332689245337399, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 1175332689245337399, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175332689245337399, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 1175332689245337399, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3995234226562018521, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -11282,6 +11326,30 @@ PrefabInstance:
       propertyPath: controllerCloseText
       value: 
       objectReference: {fileID: 537298815}
+    - target: {fileID: 5720744101747319376, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 5720744101747319376, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 5720744101747319376, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9204423009430351148, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 9204423009430351148, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 674730775040870269, guid: fa02d8e1d5bba7d4086191337da6e719, type: 2}
+    - target: {fileID: 9204423009430351148, guid: 51c1d96b399f2d14cb37cc32b8d47750, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11304,10 +11372,30 @@ PrefabInstance:
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1904669207}
+    - target: {fileID: 2013884753827113013, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 2013884753827113013, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 2013884753827113013, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2900784943852058168, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1904669207}
+    - target: {fileID: 3494141866021030450, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 3494141866021030450, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 4666801987849374478, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
       propertyPath: m_Name
       value: Pause Menu
@@ -11320,6 +11408,14 @@ PrefabInstance:
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1904669207}
+    - target: {fileID: 7060660809747362920, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 7060660809747362920, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 7330386036571349770, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -11416,6 +11512,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
       objectReference: {fileID: 1904669207}
+    - target: {fileID: 8693616169103677655, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 8693616169103677655, guid: a6fe6c2c3d4255b499d2c038dc011999, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

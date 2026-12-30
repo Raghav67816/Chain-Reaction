@@ -30,6 +30,7 @@ public class Player : MonoBehaviour
     public ParticleSystem landEffect;
     public ParticleSystem dashEffect;
     public GameObject floatingText;
+    public GameObject bloodSplashEffect;
 
     [Header("Sounds")]
     public List<AudioClip> jumpSounds;
@@ -332,6 +333,9 @@ public class Player : MonoBehaviour
         textObj.text = $"- {Mathf.RoundToInt(damage)}";
 
         Destroy(damageText, 1f);
+
+        GameObject effect = Instantiate(bloodSplashEffect, transform.position, Quaternion.identity);
+        Destroy(effect, .5f);
 
         if(playerHealth <= 0f)
         {

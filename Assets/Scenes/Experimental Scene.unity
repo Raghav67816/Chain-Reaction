@@ -1023,6 +1023,8 @@ MonoBehaviour:
   - {fileID: 1316018465}
   - {fileID: 1159017249}
   - {fileID: 1721760377}
+  nameHolder: {fileID: 0}
+  itemNameUi: {fileID: 0}
   itemCountTexts:
   - {fileID: 880490081}
   - {fileID: 433309437}
@@ -1580,7 +1582,7 @@ Transform:
   m_GameObject: {fileID: 509871035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.5540447, y: 0.49602997, z: -10}
+  m_LocalPosition: {x: -4.5975122, y: 0.49429998, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1877,12 +1879,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseCanvas: {fileID: 1757305790}
+  playerStats: {fileID: 0}
   resumeBtn: {fileID: 232860366}
   settingsBtn: {fileID: 1457738690}
   quitBtn: {fileID: 2012062857}
   resumeText: {fileID: 461853057}
   settingsText: {fileID: 1869985728}
   quitText: {fileID: 1668945872}
+  messageText: {fileID: 0}
   pauseAction:
     m_Name: Pause
     m_Type: 1
@@ -5527,6 +5531,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemMono
   item: {fileID: 11400000, guid: 1a90bca3e172e794f9ae742071293e9d, type: 2}
+  value: 1
 --- !u!114 &1145024843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6678,6 +6683,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItemMono
   item: {fileID: 11400000, guid: b0772fccec578fc42972e1159920ee2e, type: 2}
+  value: 1
 --- !u!58 &1552010361
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -10703,6 +10709,7 @@ MonoBehaviour:
   eatBurst: {fileID: 1385822734926237909, guid: 8ec85f3e0e716fb47bc8298e50882cd9, type: 3}
   landEffect: {fileID: 8964942549916876851, guid: 7794cb74a9f580f48a411c48904ab79a, type: 3}
   dashEffect: {fileID: 1208504022389502890, guid: 39519bbcbe82e72408776b4377686c65, type: 3}
+  floatingText: {fileID: 0}
   jumpSounds:
   - {fileID: 8300000, guid: 4dd3709bc57e142658a6b53f15346ce6, type: 3}
   - {fileID: 8300000, guid: 205be67afd3eb43a18e9e78c60a271f1, type: 3}
@@ -10715,8 +10722,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 954ac76a388c5ff4caa5333209fa786c, type: 3}
   - {fileID: 8300000, guid: e2f5bb6a6f6171347a3ab4c90531f0f7, type: 3}
   - {fileID: 8300000, guid: 9568ef13b8233514aa5d5d16610356e1, type: 3}
-  bodyMass: 80
+  throwSound: {fileID: 8300000, guid: ccfb1c1134e8a9c48b000cce538d8eed, type: 3}
+  foodSound: {fileID: 8300000, guid: ee4d8edef16478444aeca0ef713235c1, type: 3}
+  itemCollectSound: {fileID: 0}
   playerHealth: 100
+  playerMass: 80
   foot: {fileID: 1630559115}
   back: {fileID: 1101508881}
   holdPoint: {fileID: 1950978669}
@@ -10732,6 +10742,7 @@ MonoBehaviour:
   healthSlider: {fileID: 1851074693}
   gasSlider: {fileID: 2001925315}
   crosshair: {fileID: 830782012}
+  massValue: {fileID: 0}
 --- !u!95 &2141067879
 Animator:
   serializedVersion: 7
@@ -10941,6 +10952,63 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.234375, y: 0.50781244}
   m_Direction: 0
+--- !u!1001 &1116395730519714517
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3018481052527810255, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_Name
+      value: Blood Splash
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 11.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3443704325659036856, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -10958,3 +11026,4 @@ SceneRoots:
   - {fileID: 1511335829}
   - {fileID: 358208186}
   - {fileID: 1296271221}
+  - {fileID: 1116395730519714517}
