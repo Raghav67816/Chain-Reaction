@@ -47,6 +47,12 @@ public class Player : MonoBehaviour
     public Transform back;
     public Transform holdPoint;
 
+    [Header("Knockback")]
+    public float knockX = 7f;
+    public float knockY = 5f;
+    public float knockTimer = 0f;
+    public bool isKnocking = false; 
+
     private bool isFacingRight = true;
 
     [Header("Ground Check")]
@@ -146,6 +152,19 @@ public class Player : MonoBehaviour
         if (moveInput < 0f && isFacingRight)
         {
             Flip();
+        }
+
+        if(knockTimer > 0f)
+        {
+            knockTimer -= Time.deltaTime;
+        }
+
+        if(knockTimer > 0f && !isDashing)
+        {
+            playerBody.linearVelocity = new Vector2(
+                moveInput * moveSpeed,
+                playerBody.linearVelocityY
+            );
         }
     }
 
@@ -322,7 +341,7 @@ public class Player : MonoBehaviour
         activeItemTag = tag;
     }
 
-    void TakeDamage(float damage)
+    void TakeDamage(float damage, Vector2? source = null)
     {
         playerHealth -= damage;
         StartCoroutine(DecreaseSlider(healthSlider, playerHealth));
@@ -333,6 +352,14 @@ public class Player : MonoBehaviour
         textObj.text = $"- {Mathf.RoundToInt(damage)}";
 
         Destroy(damageText, 1f);
+
+        knockTimer = .2f;
+
+        float dirX = source.HasValue
+        ? (transform.position.x >= source.Value.x ? 1f: -1f)
+        : (isFacingRight ? -1f: 1f);
+
+        playerBody.linearVelocity = new Vector2(dirX * knockX, knockY);
 
         GameObject effect = Instantiate(bloodSplashEffect, transform.position, Quaternion.identity);
         Destroy(effect, .5f);

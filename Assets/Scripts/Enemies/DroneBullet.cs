@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class DroneBullet : MonoBehaviour
 {
-    public static event Action<float> OnDroneBulletHitPlayer;
+    public static event Action<float, Vector2?> OnDroneBulletHitPlayer;
 
     private int groundLayer;
     private int playerLayer;
@@ -23,7 +23,7 @@ public class DroneBullet : MonoBehaviour
 
         if(collision.gameObject.layer == playerLayer)
         {
-            OnDroneBulletHitPlayer.Invoke(10f);
+            OnDroneBulletHitPlayer.Invoke(10f, gameObject.transform.position);
             Destroy(gameObject, 0.1f);
         }
     }

@@ -10227,6 +10227,7 @@ MonoBehaviour:
   landEffect: {fileID: 8964942549916876851, guid: af0ddbd8e7e731842848e3b68c1c2593, type: 3}
   dashEffect: {fileID: 1208504022389502890, guid: 861c81e413fee2e4da709af49742c7b0, type: 3}
   floatingText: {fileID: 9015559207466216976, guid: e3dc2c2c610f29b43931ff657d591d07, type: 3}
+  bloodSplashEffect: {fileID: 3018481052527810255, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
   jumpSounds:
   - {fileID: 8300000, guid: 4dd3709bc57e142658a6b53f15346ce6, type: 3}
   - {fileID: 8300000, guid: 205be67afd3eb43a18e9e78c60a271f1, type: 3}
@@ -10247,6 +10248,10 @@ MonoBehaviour:
   foot: {fileID: 582275904}
   back: {fileID: 434358910}
   holdPoint: {fileID: 1310806022}
+  knockX: 7
+  knockY: 5
+  knockTimer: 0
+  isKnocking: 0
   groundCheck: {fileID: 70696636}
   groundLayer:
     serializedVersion: 2
