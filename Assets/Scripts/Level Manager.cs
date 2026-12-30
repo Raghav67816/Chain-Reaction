@@ -18,10 +18,12 @@ public class LevelManager : MonoBehaviour
 
         Debug.Log($"Level Data: {levelsData.levels.Count}");
 
+        string currentScene = SceneManager.GetActiveScene().name;
+
         for (int i = 0; i < levelsData.levels.Count; i++)
         {
             string activeScene = levelsData.levels[i].sceneName;
-            if (activeScene == SceneManager.GetActiveScene().name)
+            if (activeScene == currentScene)
             {
                 activeLevelIndex = i;
                 Debug.Log($"Level Manager:{activeLevelIndex}");
@@ -31,6 +33,15 @@ public class LevelManager : MonoBehaviour
 
     public void OnLoadNextLevel()
     {
+        if(levelsData == null || activeLevelIndex == -1)
+        {
+            Debug.Log("Invalid index");
+            return;
+        }
+
+        UnlockNextLevel();
+
+
         if (activeLevelIndex + 1 < levelsData.levels.Count)
         {
             int nextIndex = activeLevelIndex + 1;
@@ -40,6 +51,8 @@ public class LevelManager : MonoBehaviour
             {
                 activeLevelIndex = nextIndex;
                 Debug.Log($"Loading new scene: {nextScene}");
+
+
                 SceneManager.LoadScene(nextScene);
             }
 
@@ -71,11 +84,21 @@ public class LevelManager : MonoBehaviour
 
     public void UnlockNextLevel()
     {
-        int idx = GetLevelIndexByName(levelsData, levelsData.levels[activeLevelIndex].sceneName);
-        int nextIdx = idx + 1;
-        if(nextIdx >= 0)
+        if(levelsData == null || activeLevelIndex < 0)
         {
+            Debug.Log("Cannot unlock next level, invalid index");
+            return;
+        }
+
+        int nextIdx = activeLevelIndex + 1;
+        Debug.Log($"UnlockNextLevel, nextIdx: {nextIdx}");
+        if(nextIdx < levelsData.levels.Count)
+        {
+
+            Debug.Log("Trying to unlock level");
             levelsData.levels[nextIdx].isLocked = false;
+
+            Debug.Log($"Setting unlocked: {levelsData.levels[nextIdx].isLocked}");
             levelDataManager.SaveLevel(levelsData);
         }
     }

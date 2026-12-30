@@ -11,12 +11,14 @@ public class LevelSelection : MonoBehaviour
     [Range(.1f, 1f)] public float slideSpeed = 1f;
     public GameObject floorCardUi;
     public Button goButton;
+    public GameObject mainCanvas;
 
     private LevelSelectionSave levelDataManager;
 
     void Start()
     {
         levelDataManager = GetComponent<LevelSelectionSave>();
+        AddLevelCards();
 
         Canvas.ForceUpdateCanvases();
 
@@ -25,7 +27,6 @@ public class LevelSelection : MonoBehaviour
             cardTrack.anchoredPosition = new Vector2(-levelCards[0].transform.localPosition.x, 0f);
         }
 
-        AddLevelCards();
     }
 
     void AddLevelCards()
@@ -97,6 +98,7 @@ public class LevelSelection : MonoBehaviour
     public void OnBackClicked()
     {
         gameObject.SetActive(false);
+        mainCanvas.SetActive(true);
     }
 
     public void UpdateCardState()
@@ -105,8 +107,8 @@ public class LevelSelection : MonoBehaviour
         {
             if (i == activeSelection)
             {
-                levelCards[activeSelection].transform.localScale = Vector3.Lerp(
-                    levelCards[activeSelection].transform.localScale,
+                levelCards[i].transform.localScale = Vector3.Lerp(
+                    levelCards[i].transform.localScale,
                     Vector3.one,
                     0.2f
                 );
@@ -114,8 +116,8 @@ public class LevelSelection : MonoBehaviour
 
             else
             {
-                levelCards[activeSelection].transform.localScale = Vector3.Lerp(
-                    levelCards[activeSelection].transform.localScale,
+                levelCards[i].transform.localScale = Vector3.Lerp(
+                    levelCards[i].transform.localScale,
                     Vector3.one * 0.9f,
                     0.2f
                 );

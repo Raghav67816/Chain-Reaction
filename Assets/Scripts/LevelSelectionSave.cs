@@ -23,17 +23,33 @@ public class LevelSelectionSave : MonoBehaviour
 
     public void SaveLevel(LevelEntry data)
     {
-        // Debug.Log($"SAVE LEVEL: {data.sceneName} and {data.isLocked}");
+        Debug.Log($"SAVE LEVEL: {data.levels[1].sceneName} and {data.levels[1].isLocked}");
         string json = JsonUtility.ToJson(data, true);
+        Debug.Log(json);
         File.WriteAllText(savePath, json);
     }
 
     public LevelEntry LoadLevel()
     {
-        TextAsset jsonText = Resources.Load<TextAsset>(fileName);
-        if(!jsonText) Debug.LogError("No such file");
-        LevelEntry data = JsonUtility.FromJson<LevelEntry>(jsonText.text);
-        return data;
+        if (!File.Exists(savePath))
+        {
+            Debug.Log("Save file does not exists yet. Loading default");
+            TextAsset defaultData = Resources.Load<TextAsset>(fileName);
+
+            if(defaultData == null)
+            {
+                Debug.LogError("Unable to load default");
+                return null;
+            }
+
+            LevelEntry data = JsonUtility.FromJson<LevelEntry>(defaultData.text);
+            return data;
+        }
+
+        string json = File.ReadAllText(savePath);
+        LevelEntry savedData = JsonUtility.FromJson<LevelEntry>(json);
+        return savedData;
+
     }
 }
 

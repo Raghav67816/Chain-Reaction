@@ -78,7 +78,11 @@ public class Drone : MonoBehaviour
 
         intensity = scanLight.intensity;
 
-        dropBag = FindObjectsByType<PartsDrop>()[0];
+        // dropBag = FindObjectsByType<PartsDrop>()[0];
+        if(FindObjectsByType<PartsDrop>().Length > 0)
+        {
+            dropBag = FindObjectsByType<PartsDrop>()[0];
+        }
 
         shootInterval = Random.Range(0.5f, 2f);
 
@@ -225,7 +229,10 @@ public class Drone : MonoBehaviour
 
             collider.enabled = false;
 
-            dropBag.DropItem(gameObject);
+            if(dropBag != null)
+            {
+                dropBag.DropItem(gameObject);
+            }
         }
 
         if (obj.layer == LayerMask.NameToLayer("Balloon"))

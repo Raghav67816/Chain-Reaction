@@ -8913,6 +8913,7 @@ MonoBehaviour:
   slideSpeed: 0.1
   floorCardUi: {fileID: 4948951136193370517, guid: 11f602d080d734b419b754a9537df917, type: 3}
   goButton: {fileID: 973715525}
+  mainCanvas: {fileID: 166202490}
 --- !u!114 &1724279540
 MonoBehaviour:
   m_ObjectHideFlags: 0
