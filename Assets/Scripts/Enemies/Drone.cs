@@ -49,6 +49,7 @@ public class Drone : MonoBehaviour
 
     [Header("UI")]
     public GameObject droneCanvas;
+    public GameObject alertIcon;
 
     // angles
     private float currentAngle;
@@ -65,6 +66,7 @@ public class Drone : MonoBehaviour
     private GameObject player;
     private float shootInterval;
     private float bulletSpeed;
+    private bool isAlerActive = false;
 
     private Vector2 patrolOrigin;
 
@@ -109,23 +111,42 @@ public class Drone : MonoBehaviour
             scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
 
             angle = currentAngle;
+            scanLight.intensity = 20f;
 
             scanArea.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
         }
 
         else
         {
+
+            if (!isAlerActive)
+            {
+                alertIcon.SetActive(true);
+                isAlerActive = true;
+
+                StartCoroutine(HideAlertIcon());
+            }
+
             Vector2 dir = (Vector2)droneBody.transform.position - (Vector2)player.transform.position;
             float newAngle = Mathf.Atan2(dir.y, dir.x);
 
             currentAngle = Mathf.MoveTowardsAngle(currentAngle, newAngle, 10f * 50f * Time.deltaTime);
             scanLight.transform.eulerAngles = new Vector3(0f, 0f, currentAngle);
 
+            scanLight.intensity = 30f;
+
             if (!isShooting)
             {
                 StartCoroutine(ShootPlayer());
             }
         }
+    }
+
+    IEnumerator HideAlertIcon()
+    {
+        yield return new WaitForSeconds(2f);
+        alertIcon.SetActive(false);
+        isAlerActive = false;
     }
 
     IEnumerator ShootPlayer()
