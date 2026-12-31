@@ -37,7 +37,7 @@ public class Bomber : MonoBehaviour
 
         int random = Random.Range(0, blastSoundEffects.Length);
 
-        bombScript.InitBomb(4f, 8f, hitEffect, blastSoundEffects[random]);
+        bombScript.InitBomb(4f, 30f, hitEffect, blastSoundEffects[random]);
     }
 
     void Update()

@@ -2,9 +2,10 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using Unity.Cinemachine;
-using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using TMPro;
+using System.Collections;
+using System.Collections.Generic;
 
 public class Player : MonoBehaviour
 {
@@ -49,6 +50,11 @@ public class Player : MonoBehaviour
     public Transform back;
     public Transform holdPoint;
 
+    [Header("Gas Release")]
+    public Vector2 maxGasBoost;
+    public Vector2 minGasBoost;
+    public float gasTimeToFull = 1.2f;
+
     [Header("Knockback")]
     public float knockX = 7f;
     public float knockY = 5f;
@@ -80,6 +86,9 @@ public class Player : MonoBehaviour
 
     private SpriteRenderer activeItemSprite;
     private Vector3 floatingTextOffset = new Vector3(0, 0.5f, 0f);
+    private bool isLoadingGas = false;
+    private float gasTimer = 0f;
+    private float gasCharge = 0f;
 
     void Awake()
     {
@@ -168,6 +177,17 @@ public class Player : MonoBehaviour
                 playerBody.linearVelocityY
             );
         }
+
+        if (isLoadingGas)
+        {
+            gasCharge += 0.2f;
+            gasTimer += Time.deltaTime;
+
+            if(Mathf.Approximately(gasTimer, gasTimeToFull))
+            {
+                isLoadingGas = false;
+            }
+        }
     }
 
     void Flip()
@@ -178,7 +198,7 @@ public class Player : MonoBehaviour
         transform.localScale = localScale;
     }
 
-    System.Collections.IEnumerator IncreaseSlider(
+    IEnumerator IncreaseSlider(
         Slider slider,
         float targetValue
     )
@@ -197,7 +217,7 @@ public class Player : MonoBehaviour
         slider.value = targetValue;
     }
 
-    System.Collections.IEnumerator DecreaseSlider(
+    IEnumerator DecreaseSlider(
         Slider slider,
         float targetValue
     )
@@ -224,19 +244,10 @@ public class Player : MonoBehaviour
         }
     }
 
-    System.Collections.IEnumerator GasDash(Vector2 direction, float thrust)
+    void ReleaseGas(InputAction.CallbackContext ctx)
     {
-        isDashing = true;
-        playerBody.AddForce(
-            direction * thrust,
-            ForceMode2D.Impulse
-        );
-
-        yield return new WaitForSeconds(dashDuration);
-        isDashing = false;
-        gasSlider.value = 0f;
-
-        moveSpeed = defaultMoveSpeed;
+        isLoadingGas = false;
+        StartCoroutine(ReleaseChargedGas(gasCharge));
     }
 
     void PlayWalkSound()
@@ -251,32 +262,32 @@ public class Player : MonoBehaviour
         playerAudio.PlayOneShot(jumpSounds[randomIndex]);
     }
 
-    void ReleaseGas(InputAction.CallbackContext ctx)
+    IEnumerator ReleaseChargedGas(float charge)
     {
-        if (gasSlider.value > 0f)
-        {
-            float thrust = gasSlider.value * 100;
-            Vector2 direction = isFacingRight ? transform.right : -transform.right;
+        isDashing = true;
 
-            playerBody.AddForce(
-                direction * thrust,
-                ForceMode2D.Impulse
-            );
+        float dirX = Mathf.Abs(moveInput) > .1f ? Mathf.Sign(moveInput) : (isFacingRight ? 1 : -1);
 
-            playerBody.mass = playerMass;
-            massValue.text = $"{playerMass} KG";
+        float wFactor = Mathf.Clamp(80f / playerBody.mass, 0.5f, 1f);
 
-            int r = UnityEngine.Random.Range(0, heliSounds.Count);
-            playerAudio.PlayOneShot(heliSounds[r]);
+        float boostX = Mathf.Lerp(minGasBoost.x, maxGasBoost.x, charge) * wFactor;
+        float boostY = Mathf.Lerp(minGasBoost.y, maxGasBoost.y, charge) * wFactor;
 
-            Instantiate(dashEffect, back.transform.position, Quaternion.identity);
+        playerBody.linearVelocity = new Vector2(
+            dirX * boostX,
+            boostY
+        );
 
-            impulseSource.GenerateImpulseWithForce(1f);
+        float gasUsed = Mathf.Lerp(0f, gasSlider.value, charge);
+        float gasLeft = gasSlider.value - gasUsed;
 
-            StartCoroutine(DecreaseSlider(gasSlider, 0f));
-            StopAllCoroutines();
-            StartCoroutine(GasDash(direction, thrust));
-        }
+        StartCoroutine(DecreaseSlider(gasSlider, gasLeft));
+
+        yield return new WaitForSeconds(2f);
+
+        isDashing = false;
+        isLoadingGas = false;
+        gasCharge = 0f;
     }
 
     void PlayLandingEffect()
@@ -421,6 +432,12 @@ public class Player : MonoBehaviour
         }
     }
 
+    void ChargeGas(InputAction.CallbackContext ctx)
+    {
+        isLoadingGas = true;
+        gasCharge = 0f;
+    }
+
     void OnItemExhausted(Sprite itemSprite)
     {
         if (activeItemSprite.sprite == itemSprite)
@@ -441,13 +458,9 @@ public class Player : MonoBehaviour
         }
     }
 
-    void OnPlayerHitByBomb(GameObject targetObj, float baseDamage)
+    void OnPlayerHitByBomb(GameObject targetObj, float maxDamage)
     {
-        float damage = Mathf.Abs(targetObj.transform.position.magnitude - gameObject.transform.position.magnitude);
-        float clamped = Mathf.Clamp(damage, 5f, 20f);
-
-        playerHealth -= clamped + baseDamage;
-        DecreaseSlider(healthSlider, playerHealth);
+        TakeDamage(maxDamage, targetObj.transform.position);
     }
 
     void OnLevelComplete(bool dummy)
@@ -478,25 +491,24 @@ public class Player : MonoBehaviour
     {
         playerControls.Keyboard.Move.performed -= MoveInputCancel;
         playerControls.Keyboard.Move.canceled -= MoveInputCancel;
-
         playerControls.Keyboard.Jump.performed -= Jump;
-
-        playerControls.Keyboard.Release.performed -= ReleaseGas;
-
+        playerControls.Keyboard.Release.started -= ChargeGas;
+        playerControls.Keyboard.Release.canceled -= ReleaseGas;
         playerControls.Keyboard.Shoot.performed -= OnShoot;
 
         InventoryManager.OnItemEquipped -= OnItemEquipped;
         InventoryManager.OnItemExhausted -= OnItemExhausted;
-        GameOverFunctions.OnRestartPressed -= OnReplay;
-        Bomb.OnPlayerWithinRadius -= OnPlayerHitByBomb;
 
+        GameOverFunctions.OnRestartPressed -= OnReplay;
+
+        Bomb.OnPlayerWithinRadius -= OnPlayerHitByBomb;
         Bomb.OnBombDropped -= OnBombDropped;
 
         DroneBullet.OnDroneBulletHitPlayer -= TakeDamage;
 
-        GameOver.OnGameOver -= OnGameOver;
-
         Door.OnLevelCompleted -= OnLevelComplete;
+
+        GameOver.OnGameOver -= OnGameOver;
 
         playerControls.Disable();
     }
@@ -505,19 +517,16 @@ public class Player : MonoBehaviour
     {
         playerControls.Keyboard.Move.performed += OnMoveInput;
         playerControls.Keyboard.Move.canceled += MoveInputCancel;
-
         playerControls.Keyboard.Jump.performed += Jump;
-
-        playerControls.Keyboard.Release.performed += ReleaseGas;
-
+        playerControls.Keyboard.Release.started += ChargeGas;
+        playerControls.Keyboard.Release.canceled += ReleaseGas;
         playerControls.Keyboard.Shoot.performed += OnShoot;
 
         GameOverFunctions.OnRestartPressed += OnReplay;
+        GameOver.OnGameOver += OnGameOver;
 
         Bomb.OnBombDropped += OnBombDropped;
         Bomb.OnPlayerWithinRadius += OnPlayerHitByBomb;
-
-        GameOver.OnGameOver += OnGameOver;
 
         DroneBullet.OnDroneBulletHitPlayer += TakeDamage;
 

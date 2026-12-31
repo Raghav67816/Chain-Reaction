@@ -6,7 +6,7 @@ public class Bomb : MonoBehaviour
 {
 
     private float damageR;
-    private float baseD;
+    private float maxDamage;
     private LayerMask playerLayer;
     private LayerMask groundLayer;
 
@@ -27,13 +27,13 @@ public class Bomb : MonoBehaviour
 
     public void InitBomb(
         float damageRadius,
-        float baseDamage,
+        float maxDamage_,
         GameObject effect,
         AudioClip soundEffect
         )
     {
         damageR = damageRadius;
-        baseD = baseDamage;
+        maxDamage = maxDamage_;
         hitEffect = effect;
         hitSound = soundEffect;
     }
@@ -51,7 +51,7 @@ public class Bomb : MonoBehaviour
             if(Physics2D.OverlapCircle(transform.position, damageR, playerLayer))
             {
                 Debug.LogError($"Bomb hit the player: {transform.position}");
-                OnPlayerWithinRadius?.Invoke(gameObject, baseD);
+                OnPlayerWithinRadius?.Invoke(gameObject, maxDamage);
             }
 
             Destroy(transform.gameObject);
