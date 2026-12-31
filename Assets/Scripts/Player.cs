@@ -43,6 +43,8 @@ public class Player : MonoBehaviour
     [Header("Body")]
     public float playerHealth = 100f;
     public float playerMass = 80f;
+    public float maxDamageDistance = 5f;
+    public float minDamage = 5f;
     public Transform foot;
     public Transform back;
     public Transform holdPoint;
@@ -51,7 +53,7 @@ public class Player : MonoBehaviour
     public float knockX = 7f;
     public float knockY = 5f;
     public float knockTimer = 0f;
-    public bool isKnocking = false; 
+    public bool isKnocking = false;
 
     private bool isFacingRight = true;
 
@@ -154,12 +156,12 @@ public class Player : MonoBehaviour
             Flip();
         }
 
-        if(knockTimer > 0f)
+        if (knockTimer > 0f)
         {
             knockTimer -= Time.deltaTime;
         }
 
-        if(knockTimer > 0f && !isDashing)
+        if (knockTimer > 0f && !isDashing)
         {
             playerBody.linearVelocity = new Vector2(
                 moveInput * moveSpeed,
@@ -306,8 +308,8 @@ public class Player : MonoBehaviour
         if (item != null)
         {
             AudioSource.PlayClipAtPoint(itemCollectSound, item.gameObject.transform.position);
-            
-            for(int i=0; i<item.value; i++)
+
+            for (int i = 0; i < item.value; i++)
             {
                 OnItemInteraction.Invoke(item.item, item.gameObject);
             }
@@ -341,8 +343,17 @@ public class Player : MonoBehaviour
         activeItemTag = tag;
     }
 
-    void TakeDamage(float damage, Vector2? source = null)
+    void TakeDamage(float maxDamage, Vector2? source = null)
     {
+        float damage = minDamage;
+        float distanceToSource = Vector2.Distance(transform.position, source.HasValue ? source.Value : Vector2.zero);
+        if (Mathf.Abs(distanceToSource) <= maxDamageDistance)
+        {
+            float x = 1f - Mathf.InverseLerp(.8f, maxDamageDistance, distanceToSource);
+            float calcDamage = Mathf.Round(Mathf.Lerp(minDamage, maxDamage, x));
+
+            damage = calcDamage;
+        }
         playerHealth -= damage;
         StartCoroutine(DecreaseSlider(healthSlider, playerHealth));
 
@@ -356,15 +367,15 @@ public class Player : MonoBehaviour
         knockTimer = .2f;
 
         float dirX = source.HasValue
-        ? (transform.position.x >= source.Value.x ? 1f: -1f)
-        : (isFacingRight ? -1f: 1f);
+        ? (transform.position.x >= source.Value.x ? 1f : -1f)
+        : (isFacingRight ? -1f : 1f);
 
         playerBody.linearVelocity = new Vector2(dirX * knockX, knockY);
 
         GameObject effect = Instantiate(bloodSplashEffect, transform.position, Quaternion.identity);
         Destroy(effect, .5f);
 
-        if(playerHealth <= 0f)
+        if (playerHealth <= 0f)
         {
             animator.SetBool("isDead", true);
             OnPlayerDead.Invoke(true);
@@ -380,9 +391,9 @@ public class Player : MonoBehaviour
             Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
 
             Vector2 finalPos = new Vector2(worldPos.x, worldPos.y);
-            
 
-            if(activeItemSprite != null)
+
+            if (activeItemSprite != null)
             {
                 GameObject projectile = new GameObject("temp")
                 {
@@ -412,7 +423,7 @@ public class Player : MonoBehaviour
 
     void OnItemExhausted(Sprite itemSprite)
     {
-        if(activeItemSprite.sprite == itemSprite)
+        if (activeItemSprite.sprite == itemSprite)
         {
             activeItemSprite.sprite = null;
             Color color = activeItemSprite.color;
@@ -424,7 +435,7 @@ public class Player : MonoBehaviour
     void OnBombDropped(Vector2 pos)
     {
         Vector2 diff = (Vector2)transform.position - pos;
-        if(diff.magnitude < 4f)
+        if (diff.magnitude < 4f)
         {
             StartCoroutine(DecreaseSlider(healthSlider, playerHealth - 8f));
         }

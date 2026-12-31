@@ -7,6 +7,7 @@ public class DroneBullet : MonoBehaviour
 
     private int groundLayer;
     private int playerLayer;
+    private float maxDamage = 10f;
 
     void Start()
     {
