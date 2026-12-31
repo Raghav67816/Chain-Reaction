@@ -52,8 +52,8 @@ public class Player : MonoBehaviour
 
     [Header("Gas Release")]
     public float gasAmount = 0f;
-    public Vector2 maxGasBoost;
-    public Vector2 minGasBoost;
+    public Vector2 maxGasBoost = new Vector2(12, 15);
+    public Vector2 minGasBoost = new Vector2(2, 1);
     public float gasTimeToFull = 1.2f;
 
     [Header("Knockback")]
@@ -185,14 +185,12 @@ public class Player : MonoBehaviour
         if (isLoadingGas)
         {
             gasTimer += Time.deltaTime;
-            gasCharge += Mathf.Clamp01(gasTimer / gasTimeToFull);
+            gasCharge = Mathf.Clamp01(gasTimer / gasTimeToFull);
 
             if (gasTimer >= gasTimeToFull)
             {
                 if (!isDashing)
                 {
-                    isLoadingGas = false;
-                    gasCharge = 0f;
                     StartCoroutine(ReleaseChargedGas(gasCharge));
                 }
             }

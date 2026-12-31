@@ -1116,6 +1116,11 @@ Transform:
   - {fileID: 1674550832}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &457253787 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4278676241281359984, guid: 52201d576cfb01144986f54cb0ca57bb, type: 3}
+  m_PrefabInstance: {fileID: 1327639464}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &493690831
 GameObject:
   m_ObjectHideFlags: 0
@@ -2176,7 +2181,7 @@ Transform:
   m_GameObject: {fileID: 853433975}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.5975604, y: 0.51126, z: -10}
+  m_LocalPosition: {x: -4.622416, y: 0.51124, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10201,7 +10206,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameOver
   boundary: {fileID: 1327072537}
   gameOverCanvas: {fileID: 200026822}
-  playerStatsPanel: {fileID: 0}
+  playerStatsPanel: {fileID: 457253787}
   styledCursor: {fileID: 2800000, guid: d2f80cce4c7471e48aaf31dee55db6ea, type: 3}
   gameOverSound: {fileID: 8300000, guid: 2b9ebadb79ef993499a10c5de6f8b727, type: 3}
 --- !u!1001 &1327639464
@@ -11960,6 +11965,7 @@ MonoBehaviour:
   landEffect: {fileID: 8964942549916876851, guid: 7794cb74a9f580f48a411c48904ab79a, type: 3}
   dashEffect: {fileID: 1208504022389502890, guid: 39519bbcbe82e72408776b4377686c65, type: 3}
   floatingText: {fileID: 9015559207466216976, guid: 3420b63667c837f4bb4be40de2e34d90, type: 3}
+  bloodSplashEffect: {fileID: 0}
   jumpSounds:
   - {fileID: 8300000, guid: 4dd3709bc57e142658a6b53f15346ce6, type: 3}
   - {fileID: 8300000, guid: 205be67afd3eb43a18e9e78c60a271f1, type: 3}
@@ -11977,9 +11983,19 @@ MonoBehaviour:
   itemCollectSound: {fileID: 8300000, guid: c9b8557f4b0ade24286757baac324740, type: 3}
   playerHealth: 100
   playerMass: 80
+  maxDamageDistance: 5
+  minDamage: 5
   foot: {fileID: 224681683}
   back: {fileID: 1914037322}
   holdPoint: {fileID: 865787884}
+  gasAmount: 0
+  maxGasBoost: {x: 12, y: 15}
+  minGasBoost: {x: 2, y: 1}
+  gasTimeToFull: 1.2
+  knockX: 7
+  knockY: 5
+  knockTimer: 0
+  isKnocking: 0
   groundCheck: {fileID: 1117085779}
   groundLayer:
     serializedVersion: 2
