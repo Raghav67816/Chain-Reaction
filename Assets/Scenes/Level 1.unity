@@ -10254,6 +10254,10 @@ MonoBehaviour:
   foot: {fileID: 582275904}
   back: {fileID: 434358910}
   holdPoint: {fileID: 1310806022}
+  gasAmount: 0
+  maxGasBoost: {x: 2, y: 1}
+  minGasBoost: {x: 12, y: 15}
+  gasTimeToFull: 1.2
   knockX: 7
   knockY: 5
   knockTimer: 0

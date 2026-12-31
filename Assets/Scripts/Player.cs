@@ -51,6 +51,7 @@ public class Player : MonoBehaviour
     public Transform holdPoint;
 
     [Header("Gas Release")]
+    public float gasAmount = 0f;
     public Vector2 maxGasBoost;
     public Vector2 minGasBoost;
     public float gasTimeToFull = 1.2f;
@@ -124,6 +125,9 @@ public class Player : MonoBehaviour
         massValue.text = $"{playerBody.mass} KG";
 
         StartCoroutine(IncreaseSlider(healthSlider, playerHealth));
+        StartCoroutine(DecreaseSlider(gasSlider, 0f));
+
+        gasSlider.value = 0f;
     }
 
     void FixedUpdate()
@@ -180,12 +184,17 @@ public class Player : MonoBehaviour
 
         if (isLoadingGas)
         {
-            gasCharge += 0.2f;
             gasTimer += Time.deltaTime;
+            gasCharge += Mathf.Clamp01(gasTimer / gasTimeToFull);
 
-            if(Mathf.Approximately(gasTimer, gasTimeToFull))
+            if (gasTimer >= gasTimeToFull)
             {
-                isLoadingGas = false;
+                if (!isDashing)
+                {
+                    isLoadingGas = false;
+                    gasCharge = 0f;
+                    StartCoroutine(ReleaseChargedGas(gasCharge));
+                }
             }
         }
     }
@@ -244,12 +253,6 @@ public class Player : MonoBehaviour
         }
     }
 
-    void ReleaseGas(InputAction.CallbackContext ctx)
-    {
-        isLoadingGas = false;
-        StartCoroutine(ReleaseChargedGas(gasCharge));
-    }
-
     void PlayWalkSound()
     {
         int randomIndex = UnityEngine.Random.Range(0, walkSounds.Count);
@@ -266,9 +269,12 @@ public class Player : MonoBehaviour
     {
         isDashing = true;
 
+        Debug.Log("Inside of release charge");
+
         float dirX = Mathf.Abs(moveInput) > .1f ? Mathf.Sign(moveInput) : (isFacingRight ? 1 : -1);
 
         float wFactor = Mathf.Clamp(80f / playerBody.mass, 0.5f, 1f);
+        Debug.Log(wFactor);
 
         float boostX = Mathf.Lerp(minGasBoost.x, maxGasBoost.x, charge) * wFactor;
         float boostY = Mathf.Lerp(minGasBoost.y, maxGasBoost.y, charge) * wFactor;
@@ -278,12 +284,20 @@ public class Player : MonoBehaviour
             boostY
         );
 
-        float gasUsed = Mathf.Lerp(0f, gasSlider.value, charge);
-        float gasLeft = gasSlider.value - gasUsed;
+        float gasUsed = Mathf.Lerp(0f, gasAmount, charge);
+        float gasLeft = gasAmount - gasUsed;
 
-        StartCoroutine(DecreaseSlider(gasSlider, gasLeft));
+        gasAmount = gasLeft;
 
-        yield return new WaitForSeconds(2f);
+        StartCoroutine(DecreaseSlider(gasSlider, gasAmount));
+
+        if(gasUsed > 0.5f)
+        {
+            Debug.Log($"Gas Used: {gasUsed}");
+            Instantiate(dashEffect, transform.position, Quaternion.identity);
+        }
+
+        yield return new WaitForSeconds(.25f);
 
         isDashing = false;
         isLoadingGas = false;
@@ -344,7 +358,10 @@ public class Player : MonoBehaviour
 
             float someValue = playerBody.mass * 2 / 100;
             Debug.LogError($"Gas Slider Value: ${someValue}");
-            StartCoroutine(IncreaseSlider(gasSlider, playerBody.mass * 2 / 10));
+
+            gasAmount += playerBody.mass * 2 / 10;
+
+            StartCoroutine(IncreaseSlider(gasSlider, gasAmount));
         }
     }
 
@@ -432,10 +449,24 @@ public class Player : MonoBehaviour
         }
     }
 
+    void ReleaseGas(InputAction.CallbackContext ctx)
+    {
+        if (gasAmount > 0.5f && gasCharge > 0f)
+        {
+            isLoadingGas = false;
+            StartCoroutine(ReleaseChargedGas(gasCharge));
+        }
+    }
+
     void ChargeGas(InputAction.CallbackContext ctx)
     {
-        isLoadingGas = true;
-        gasCharge = 0f;
+        if (!isLoadingGas && gasAmount > 0f)
+        {
+            Debug.Log($"Initial value: {gasCharge} and {gasTimer}");
+            isLoadingGas = true;
+            gasCharge = 0f;
+            gasTimer = 0f;
+        }
     }
 
     void OnItemExhausted(Sprite itemSprite)
