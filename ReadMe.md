@@ -15,6 +15,7 @@ It's a lot of work, you need food. But, be careful how much you eat. The more yo
  - Jump: W
  - Shoot: Left Click / Space
  - Pause Game: P
+ - Dash: X (Hold for stronger launch)
 
 
 ## Gameplay
@@ -25,20 +26,26 @@ Collect the parts, create new gadgets and fight other powerful machine, solve pu
 
 [Gameplay Video](https://youtu.be/9xBzemmouT8)
 
+## Installation
+1. Go to [Chain Reaction Download Page](https://raghav2586.itch.io/chain-reaction)
+2. Download the latest version
+3. Unzip the folder
+4. Execute **Chain Reaction**
+
+And enjoy !!!!
+
 ## Current Development
  - Physics based player movement.
  - Inventory Manager
  - Power Item Spawning System
- - Drone States (Not tracking or attacking yet)
+ - Drone States
  - User Interfaces (HUD, Main Menu, Pause Menu)
 
 
 ## Note
- - The HUD and UI stuff looks very small, while the actual graphics look very big. I will fix this.
-
  - Quit might not be working
 
 
 ## AI Usage
 
-Used AI to generate "Rocket Blast Sound Effect" and "Helicopter Sound Effect"
+No AI usage yet. 
