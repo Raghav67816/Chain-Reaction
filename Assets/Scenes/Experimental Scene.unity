@@ -257,6 +257,98 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2141067876}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &123544762
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 123544764}
+  - component: {fileID: 123544763}
+  m_Layer: 0
+  m_Name: Square
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &123544763
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123544762}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 26c9259eff988144bafe18cbcf41065d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &123544764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 123544762}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.0182, y: 0.2201, z: 0}
+  m_LocalScale: {x: 1.043, y: 6.910746, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &195623568
 GameObject:
   m_ObjectHideFlags: 0
@@ -1582,7 +1674,7 @@ Transform:
   m_GameObject: {fileID: 509871035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.5975122, y: 0.49429998, z: -10}
+  m_LocalPosition: {x: -4.622383, y: 0.49431998, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -10710,6 +10802,7 @@ MonoBehaviour:
   landEffect: {fileID: 8964942549916876851, guid: 7794cb74a9f580f48a411c48904ab79a, type: 3}
   dashEffect: {fileID: 1208504022389502890, guid: 39519bbcbe82e72408776b4377686c65, type: 3}
   floatingText: {fileID: 0}
+  bloodSplashEffect: {fileID: 0}
   jumpSounds:
   - {fileID: 8300000, guid: 4dd3709bc57e142658a6b53f15346ce6, type: 3}
   - {fileID: 8300000, guid: 205be67afd3eb43a18e9e78c60a271f1, type: 3}
@@ -10727,9 +10820,19 @@ MonoBehaviour:
   itemCollectSound: {fileID: 0}
   playerHealth: 100
   playerMass: 80
+  maxDamageDistance: 5
+  minDamage: 5
   foot: {fileID: 1630559115}
   back: {fileID: 1101508881}
   holdPoint: {fileID: 1950978669}
+  gasAmount: 0
+  maxGasBoost: {x: 12, y: 15}
+  minGasBoost: {x: 2, y: 1}
+  gasTimeToFull: 1.2
+  knockX: 7
+  knockY: 5
+  knockTimer: 0
+  isKnocking: 0
   groundCheck: {fileID: 227857449}
   groundLayer:
     serializedVersion: 2
@@ -11027,3 +11130,4 @@ SceneRoots:
   - {fileID: 358208186}
   - {fileID: 1296271221}
   - {fileID: 1116395730519714517}
+  - {fileID: 123544764}

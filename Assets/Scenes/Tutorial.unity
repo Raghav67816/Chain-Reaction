@@ -11965,7 +11965,7 @@ MonoBehaviour:
   landEffect: {fileID: 8964942549916876851, guid: 7794cb74a9f580f48a411c48904ab79a, type: 3}
   dashEffect: {fileID: 1208504022389502890, guid: 39519bbcbe82e72408776b4377686c65, type: 3}
   floatingText: {fileID: 9015559207466216976, guid: 3420b63667c837f4bb4be40de2e34d90, type: 3}
-  bloodSplashEffect: {fileID: 0}
+  bloodSplashEffect: {fileID: 3018481052527810255, guid: 2d2479483d01b4c42ab290fc9fd0d390, type: 3}
   jumpSounds:
   - {fileID: 8300000, guid: 4dd3709bc57e142658a6b53f15346ce6, type: 3}
   - {fileID: 8300000, guid: 205be67afd3eb43a18e9e78c60a271f1, type: 3}

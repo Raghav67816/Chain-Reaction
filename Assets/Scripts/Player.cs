@@ -458,7 +458,7 @@ public class Player : MonoBehaviour
 
     void ChargeGas(InputAction.CallbackContext ctx)
     {
-        if (!isLoadingGas && gasAmount > 0f)
+        if (!isLoadingGas && gasAmount > 1f)
         {
             Debug.Log($"Initial value: {gasCharge} and {gasTimer}");
             isLoadingGas = true;
