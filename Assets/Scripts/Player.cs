@@ -449,7 +449,7 @@ public class Player : MonoBehaviour
 
     void ReleaseGas(InputAction.CallbackContext ctx)
     {
-        if (gasAmount > 0.5f && gasCharge > 0f)
+        if (gasAmount > 5f && gasCharge > 0f)
         {
             isLoadingGas = false;
             StartCoroutine(ReleaseChargedGas(gasCharge));

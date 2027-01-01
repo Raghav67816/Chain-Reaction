@@ -50,7 +50,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Pulse_Speed: 10
+    - _Pulse_Speed: 20
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
     - _Core_Color: {r: 1, g: 1, b: 1, a: 1}
